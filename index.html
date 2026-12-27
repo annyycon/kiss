@@ -1,0 +1,2440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国际私法复习室 · Study Desk</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#25283a;--muted:#73798c;--accent:#6575c9;--soft:#edf0ff;--line:#e8eaf2;--gold:#b47b32}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.72}
+.wrap{max-width:900px;margin:auto;padding:22px 16px 90px}
+.hero{background:linear-gradient(135deg,#e9edff,#f8edee);border-radius:24px;padding:25px 22px;margin:8px 0 22px}
+.eyebrow{font-size:12px;letter-spacing:2px;color:#6672b7;font-weight:700}
+h1{font-size:27px;line-height:1.3;margin:8px 0}.sub{color:#666d83;font-size:14px}
+.stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.pill{background:#ffffffb8;border:1px solid #ffffff;padding:5px 10px;border-radius:20px;font-size:12px;color:#555d7b}
+h2{font-size:19px;margin:27px 2px 12px}h3{font-size:16px;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.navcard{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:0 3px 12px #25283a08;transition:.15s}
+.navcard:active{transform:scale(.985)}.navnum{font-size:11px;color:var(--accent);font-weight:800}.navtitle{font-weight:750;margin:4px 0}.navdesc{font-size:12px;color:var(--muted)}
+.section{margin-top:34px}.sectionhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}.sectionhead h2{margin:0}.count{font-size:11px;color:#6873b5;background:var(--soft);border-radius:20px;padding:3px 9px}
+.note{font-size:13px;color:#686f82;background:#fff;border:1px solid var(--line);padding:11px 13px;border-radius:12px;margin:10px 0 14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:15px;margin:10px 0;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:700;display:flex;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}.qtag{flex:none;background:#f0f1f7;color:#697087;border-radius:7px;padding:2px 7px;font-size:11px;font-weight:700}
+.arrow{margin-left:auto;color:#8a90a3;transition:.2s}details[open] .arrow{transform:rotate(180deg)}
+.notebook-theme-scope .answer{padding:0 16px 16px;color:#454b5d;font-size:14px;border-top:1px solid #f0f1f5}
+.answer p{margin:11px 0}.answer ul,.answer ol{padding-left:21px}.answer li{margin:5px 0}
+.notebook-theme-scope .key{color:#394caa;font-weight:700}.exam{background:#f7f8ff;border-left:3px solid #7c88d5;padding:10px 12px;border-radius:0 9px 9px 0;margin:10px 0}
+.warn{background:#fff8ed;border-left:3px solid #d3a15a;padding:10px 12px;border-radius:0 9px 9px 0;margin:10px 0;color:#76572d}
+.rank{display:inline-block;background:#fff1dc;color:#96621d;font-size:11px;border-radius:20px;padding:2px 8px;margin-right:6px}
+.backtop{position:fixed;right:17px;bottom:20px;border:0;border-radius:50%;width:48px;height:48px;background:#6575c9;color:white;font-size:22px;box-shadow:0 5px 18px #6575c955;cursor:pointer}
+footer{text-align:center;color:#9297a6;font-size:12px;margin-top:35px}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr}.wrap{padding:14px 12px 85px}.hero{padding:21px 18px}h1{font-size:24px}.navcard{padding:12px}.navtitle{font-size:14px}.navdesc{font-size:11px}}
+
+.editor-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+.toolbtn{border:1px solid #dfe3f2;background:#fff;color:#4f5fae;border-radius:11px;padding:9px 13px;font-size:13px;font-weight:650;cursor:pointer}
+.toolbtn.primary{background:#6575c9;color:#fff;border-color:#6575c9}
+.edit-inline{display:flex;gap:7px;flex-wrap:wrap;padding:0 15px 13px}
+.edit-inline button{border:0;background:#f0f2fb;color:#5664ae;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer}
+.editor-panel{display:none;background:#fff;border:1px solid #dfe3f2;border-radius:16px;padding:15px;margin:12px 0 18px;box-shadow:0 4px 16px #25283a0a}
+.editor-panel.show{display:block}
+.editor-panel label{display:block;font-size:12px;font-weight:700;color:#68708a;margin:10px 0 5px}
+.notebook-theme-scope .editor-panel input,.notebook-theme-scope .editor-panel textarea,.notebook-theme-scope .editor-panel select{width:100%;border:1px solid #dfe3f2;border-radius:10px;padding:10px;font:inherit;font-size:14px;color:#25283a;background:#fff}
+.editor-panel textarea{min-height:130px;resize:vertical;line-height:1.6}
+.editor-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.editor-hint{font-size:12px;color:#7b8193;margin-top:8px}
+.delete-btn{background:#fff1f1!important;color:#b34b4b!important}
+@media(max-width:560px){.editor-panel{padding:12px}}
+
+
+:root{
+ --bg:#f3f6fb;--card:#ffffff;--ink:#25334a;--muted:#77849a;
+ --accent:#3f8fe8;--soft:#e8f3ff;--line:#e2eaf4;--gold:#c18a45;
+}
+body{background:radial-gradient(ellipse at 8% 0%,#eaf3ff 0,transparent 36%),var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:920px;padding-top:28px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#dceeff 0%,#eef5ff 52%,#fff4e8 100%);border:1px solid #d9e9fb;border-radius:28px;padding:30px 26px;box-shadow:0 12px 34px #3c6b9b12}
+.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffffaa;border-radius:50%;right:-55px;top:-65px;box-shadow:0 0 0 22px #ffffff35,0 0 0 45px #ffffff20}
+.eyebrow{color:#347cc6;letter-spacing:2.4px}
+h1{color:#203653;letter-spacing:.3px}
+.sub{color:#61758e}
+.pill{background:#ffffffc9;border:1px solid #ffffff;color:#506b88}
+h2{color:#2b4260;font-size:20px;letter-spacing:.2px}
+.grid{gap:14px}
+.navcard{border:1px solid #e0eaf5;border-radius:18px;padding:17px;background:linear-gradient(160deg,#fff,#fbfdff);box-shadow:0 5px 18px #294c7410}
+.navcard:hover{border-color:#b8d8fa;box-shadow:0 8px 22px #438ad51a}
+.navnum{color:#3989d9}
+.navtitle{color:#2a3d57}
+.navdesc{color:#8290a4}
+.section{margin-top:38px}
+.sectionhead{padding-bottom:10px;border-bottom:1px solid #dfe8f2}
+.count{background:#e7f2ff;color:#357dc1}
+.note{background:#f9fcff;border:1px solid #e0ebf6;color:#63758b;border-radius:14px}
+.item{border:1px solid #e1e9f2;border-radius:17px;box-shadow:0 4px 14px #294c7408;transition:box-shadow .18s,border-color .18s}
+.item[open]{border-color:#b9d9f7;box-shadow:0 8px 22px #438ad512}
+summary{padding:16px 17px;color:#2c405b}
+.qtag{background:#edf5fd;color:#4784bd}
+.arrow{color:#5c9ad7}
+.notebook-theme-scope .answer{color:#4c5c70;border-top:1px solid #edf2f7;padding:4px 18px 18px}
+.notebook-theme-scope .key{color:#287dc9}
+.exam{background:#eff7ff;border-left-color:#5ba5ed;color:#426887}
+.warn{background:#fff8ed;border-left-color:#e3ad62;color:#80623b}
+.toolbtn{border:1px solid #d7e6f5;background:#fff;color:#397fbe;border-radius:12px}
+.toolbtn.primary{background:#398fe0;border-color:#398fe0}
+.edit-inline button{background:#edf5fd;color:#347fc4}
+.editor-panel{border:1px solid #d7e6f5;border-radius:18px;box-shadow:0 10px 28px #294c7412}
+.notebook-theme-scope .editor-panel input,.notebook-theme-scope .editor-panel textarea,.notebook-theme-scope .editor-panel select{border-color:#dce7f2}
+.backtop{background:#398fe0;box-shadow:0 6px 20px #398fe055}
+footer{color:#95a1b2}
+@media(max-width:560px){.hero{padding:24px 19px}.navcard{padding:13px}}
+/* 答案重点标记：明亮蓝色底纹 */
+.answer mark.answer-highlight{background:#a9dcff;color:#125a9c;padding:1px 3px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-weight:700}
+.answer-tools{display:flex;gap:7px;flex-wrap:wrap;padding:11px 0 2px}
+.answer-tools button{border:1px solid #cfe5fa;background:#f0f8ff;color:#287bc0;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:650;cursor:pointer}
+.answer-tools button.clear-highlights{background:#fff;border-color:#e2eaf2;color:#7c8a9d}
+.highlight-tip{font-size:11px;color:#8b9aab;align-self:center}
+
+
+.flash-view{max-width:760px;margin:28px auto 45px;padding:18px 0 28px}
+.flash-top{display:flex;justify-content:space-between;color:#66809b;font-size:12px;font-weight:800;letter-spacing:1.3px;margin-bottom:12px}
+.flashcard{position:relative;min-height:340px;perspective:1200px;cursor:pointer;outline:none}
+.flash-face{position:absolute;inset:0;min-height:340px;border:1px solid #d8e8f7;border-radius:26px;padding:30px 26px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .55s cubic-bezier(.2,.75,.25,1);box-shadow:0 14px 36px #315d8517;overflow:auto}
+.flash-front{background:linear-gradient(145deg,#fafdff,#e8f4ff);transform:rotateY(0)}
+.flash-back{background:linear-gradient(145deg,#fff,#f0f7ff);transform:rotateY(180deg)}
+.flashcard.flipped .flash-front{transform:rotateY(-180deg)}.flashcard.flipped .flash-back{transform:rotateY(0)}
+.flash-label{font-size:11px;letter-spacing:2px;font-weight:800;color:#4c91d0;margin-bottom:22px}
+#flashQuestion{font-size:23px;font-weight:750;color:#294563;line-height:1.55;white-space:pre-wrap}
+#flashAnswer{font-size:16px;color:#455d76;line-height:1.8;text-align:left;width:100%;white-space:pre-wrap}
+.flash-hint{font-size:12px;color:#8da1b5;margin-top:25px}
+.flash-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:560px){.flashcard,.flash-face{min-height:390px}.flash-face{padding:22px 18px}#flashQuestion{font-size:20px}#flashAnswer{font-size:15px}}
+
+
+
+/* 自定义分类与壁纸外观 */
+body{position:relative;isolation:isolate}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:var(--wallpaper,none);background-position:center;background-size:cover;background-repeat:no-repeat;opacity:var(--wallpaper-opacity,0);transition:opacity .2s}.wrap{position:relative;z-index:1}.backtop{z-index:2}
+.category-rename{display:flex;gap:7px;align-items:center;margin:9px 0;flex-wrap:wrap}
+.category-rename input{flex:1;min-width:130px}
+.category-rename button{border:1px solid #d7e6f5;background:#f4f9ff;color:#397fbe;border-radius:9px;padding:7px 10px}
+#wallpaperOpacity{padding:0}
+
+body{padding-left:258px}
+.app-sidebar{position:fixed;z-index:10;left:0;top:0;bottom:0;width:242px;padding:22px 14px;background:rgba(255,255,255,.88);backdrop-filter:blur(18px);border-right:1px solid #dfe8f2;display:flex;flex-direction:column;gap:5px;overflow-y:auto}
+.side-brand{display:flex;align-items:center;gap:11px;padding:4px 9px 23px;color:#294563}
+.brand-mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#398fe0,#8ebdf0);display:grid;place-items:center;color:white;font-size:20px}
+.side-brand b{display:block;font-size:15px}.side-brand small{display:block;font-size:11px;color:#8b9aab;margin-top:2px}
+.side-group-label{font-size:10px;letter-spacing:1.5px;color:#9aa7b7;font-weight:800;padding:13px 10px 5px}
+.side-link{border:0;background:transparent;color:#65778e;text-align:left;border-radius:11px;padding:11px 12px;display:flex;align-items:center;gap:12px;font:600 13px system-ui;cursor:pointer;width:100%}
+.side-link span{flex:1}.side-link em{font-style:normal;font-size:10px;background:#edf5fd;color:#4389c8;padding:2px 7px;border-radius:20px}
+.side-link:hover,.side-link.active{background:#eaf4ff;color:#287dc9}
+.side-spacer{flex:1;min-height:16px}
+.side-foot{font-size:10px;color:#a0aaba;padding:12px 9px;border-top:1px solid #edf1f6;margin-top:8px}
+.wrap{max-width:1100px;padding:26px 26px 90px}
+.continuous-edit-option{display:flex;align-items:center;gap:8px;margin:12px 0;color:#60758e;font-size:13px}.continuous-edit-option input{width:16px;height:16px;accent-color:#398fe0}#editorPanel.inline-editor{margin:14px 0 20px;max-width:100%;box-shadow:0 8px 24px rgba(40,70,100,.10)}
+.editor-tools{display:none}
+#categoryPanel,#appearancePanel,#importPanel,#editorPanel{max-width:850px}
+.workspace-view{display:none}.workspace-view.active{display:block}
+.workspace-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 18px}
+.workspace-head h2{margin:0}
+.workspace-empty{padding:30px;text-align:center;color:#8291a4;background:#fff;border:1px dashed #d9e5f0;border-radius:16px}
+.item-actions{display:flex;gap:7px;flex-wrap:wrap;padding:0 15px 13px}
+.item-actions button{border:1px solid #dce9f5;background:#f6faff;color:#5e82a6;border-radius:8px;padding:6px 9px;font-size:11px;cursor:pointer}
+.item-actions button.on{background:#fff3dc;color:#a56b19;border-color:#f3d8a6}
+.mobile-menu{display:none}
+#workspaceDynamic .item{margin:10px 0}
+@media(max-width:760px){
+ body{padding-left:0}.app-sidebar{transform:translateX(-105%);transition:transform .22s;width:260px;box-shadow:12px 0 32px #243c5618}
+ .app-sidebar.open{transform:translateX(0)}.mobile-menu{display:block;position:fixed;z-index:12;top:12px;left:12px;border:0;border-radius:10px;background:#fff;color:#397fbe;padding:9px 12px;box-shadow:0 3px 12px #294c741c}
+ .wrap{padding:62px 13px 80px}.hero{padding:22px 18px}.workspace-head{padding-left:2px}
+}
+.mistake-settings{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 18px;padding:12px;background:#f7faff;border-radius:12px;color:#667b92;font-size:13px}.mistake-settings select{padding:6px;border:1px solid #dce7f2;border-radius:8px}.theme-presets{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}.theme-presets button{border:1px solid #dce7f2;border-radius:10px;padding:9px 12px;background:#f7faff;color:#52718f;cursor:pointer}
+
+/* ===== Study Desk redesign: warm paper / retro mail UI ===== */
+:root{
+ --bg:#f4f0e7;--card:#fffdf8;--ink:#39332f;--muted:#8b8178;
+ --accent:#a96e7e;--soft:#f4e7e9;--line:#e6d9d0;--gold:#a88755;
+ --paper:#fffdf8;--lav:#b9a4c8;--lav-dark:#90779f;
+ --sage:#879985;--shadow:0 12px 34px rgba(87,64,58,.075);
+}
+html{scroll-padding-top:28px}
+body{
+ background:
+  radial-gradient(ellipse at 10% 0%,rgba(221,196,205,.20),transparent 32%),
+  radial-gradient(ellipse at 92% 18%,rgba(207,195,216,.18),transparent 30%),
+  var(--bg);
+ color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+ line-height:1.75;letter-spacing:.012em;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.22;
+ background-image:radial-gradient(rgba(117,93,81,.12) .55px,transparent .55px);
+ background-size:5px 5px;
+}
+.app-sidebar{
+ position:fixed!important;left:0;top:0;bottom:0;width:258px!important;
+ padding:27px 18px 20px!important;background:rgba(250,247,240,.94)!important;
+ border-right:1px solid #e3d6ce!important;box-shadow:8px 0 28px rgba(80,59,51,.035);
+ overflow-y:auto;z-index:100;backdrop-filter:blur(16px);
+}
+.side-brand{display:flex;align-items:center;gap:12px;padding:7px 9px 25px!important;border-bottom:1px solid #e9ddd5;margin-bottom:19px}
+.brand-mark{width:38px!important;height:38px!important;border-radius:13px!important;background:#eadde5!important;color:#966a7a!important;display:grid;place-items:center;font-size:21px!important;box-shadow:inset 0 0 0 1px #dfcbd4}
+.side-brand b{font-family:Georgia,"Noto Serif SC",serif!important;font-size:17px!important;letter-spacing:.04em;color:#57434a}
+.side-brand small{display:block;color:#a0938b;font-size:10px;letter-spacing:.13em;margin-top:2px}
+.side-group-label{font-size:10px!important;letter-spacing:.16em!important;color:#aa8d91!important;font-weight:800!important;margin:22px 10px 8px!important}
+.side-link{
+ width:100%;display:flex;align-items:center;gap:11px;text-align:left;
+ padding:10px 12px!important;margin:3px 0!important;border:1px solid transparent!important;
+ border-radius:10px!important;background:transparent!important;color:#6c625d!important;
+ font-size:13px!important;transition:background .2s,border-color .2s,transform .2s;
+}
+.side-link:hover{background:#f2e9e7!important;border-color:#eadbd9!important;transform:translateX(2px)}
+.side-link.active{background:#eadde3!important;border-color:#e1cbd3!important;color:#875968!important;font-weight:750}
+.side-link em{margin-left:auto;font-style:normal;font-size:10px;color:#9b7e84;background:#fff9f6;border-radius:20px;padding:2px 7px}
+.side-foot{font-size:10px!important;color:#a69a91!important;border-top:1px solid #e9ddd5;padding:15px 8px 0!important;margin-top:25px!important;line-height:1.7}
+.mobile-menu{display:none!important}
+.wrap{
+ max-width:none!important;width:min(1180px,calc(100% - 320px))!important;
+ margin:0 36px 0 294px!important;padding:0 0 90px!important;
+}
+.studio-topbar{
+ height:74px;display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid #e5d9d1;margin-bottom:26px;color:#8c7d75;
+}
+.studio-brand{display:flex;align-items:center;gap:10px}
+.notebook-theme-scope .studio-seal{width:34px;height:34px;border:1px solid #cdb7b8;border-radius:50%;display:grid;place-items:center;color:#a36d7d;font-family:Georgia,serif;font-size:20px}
+.notebook-theme-scope .studio-brand b{font:600 11px Georgia,serif;letter-spacing:.18em;color:#775d60;display:block}
+.studio-brand small{display:block;font-size:9px;letter-spacing:.18em;color:#aa9b91;margin-top:3px}
+.studio-topmeta{font-size:11px;letter-spacing:.08em;color:#9b8b83}
+.live-dot{display:inline-block;width:6px;height:6px;background:#91a18d;border-radius:50%;margin-right:7px;vertical-align:middle}
+.topmeta-divider{margin:0 10px;color:#c6b8ad}
+.hero{
+ position:relative;overflow:hidden;background:linear-gradient(112deg,#eee2e5 0%,#f5e9e8 46%,#eee9f0 100%)!important;
+ border:1px solid #e4d3d6!important;border-radius:4px!important;padding:36px 42px!important;
+ margin:0 0 30px!important;box-shadow:var(--shadow)!important;
+}
+.hero:after{content:"§";position:absolute;right:42px;top:-38px;font:190px/1 Georgia,serif;color:rgba(157,112,127,.10);pointer-events:none}
+.eyebrow{font:600 10px Georgia,serif!important;letter-spacing:.22em!important;color:#9a7180!important}
+h1{font:500 clamp(28px,3vw,40px)/1.25 Georgia,"Noto Serif SC","Songti SC",serif!important;letter-spacing:.045em;color:#55454a;margin:12px 0 10px!important}
+.sub{font-size:13px!important;color:#81716e!important;max-width:680px}
+.stats{gap:8px!important;margin-top:22px!important}
+.pill{background:rgba(255,253,249,.7)!important;border:1px solid rgba(255,255,255,.8)!important;border-radius:3px!important;padding:6px 11px!important;color:#806f6b!important;font-size:11px!important}
+h2{font:500 22px/1.4 Georgia,"Noto Serif SC","Songti SC",serif!important;color:#57464a;letter-spacing:.025em;margin:28px 2px 15px!important}
+h3{font:600 16px Georgia,"Noto Serif SC",serif!important;color:#624f51}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+.navcard{
+ position:relative;min-height:112px;background:rgba(255,253,248,.92)!important;
+ border:1px solid #e5d9d0!important;border-radius:5px!important;padding:18px 20px!important;
+ box-shadow:0 3px 10px rgba(87,64,58,.035)!important;transition:.22s!important;
+}
+.navcard:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;background:#c5a6b0;opacity:.8}
+.navcard:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(87,64,58,.09)!important;border-color:#d8bec5!important}
+.navnum{font:600 10px Georgia,serif!important;letter-spacing:.16em;color:#ad8792!important}
+.navtitle{font:600 17px Georgia,"Noto Serif SC",serif!important;color:#57474a;margin:7px 0 4px!important}
+.navdesc{font-size:12px!important;color:#95877f!important}
+.section{margin-top:42px!important}
+.sectionhead{padding-bottom:12px;border-bottom:1px solid #dfd2c9;margin-bottom:15px!important}
+.sectionhead h2{margin:0!important}
+.count{background:#efe4e5!important;color:#956f79!important;border-radius:3px!important;padding:4px 9px!important;font-size:10px!important}
+.note{background:#f8f1eb!important;border:1px solid #eaded4!important;border-left:3px solid #b58b96!important;border-radius:3px!important;color:#81746e!important;padding:12px 16px!important}
+.item{background:var(--paper)!important;border:1px solid #e6dcd3!important;border-radius:4px!important;margin:11px 0!important;box-shadow:0 3px 10px rgba(87,64,58,.025)!important}
+summary{padding:16px 18px!important;color:#4f4641;font-size:14px!important;font-weight:650!important}
+summary:hover{background:#faf5f0}
+.qtag{background:#f1e8e8!important;color:#9a727d!important;border-radius:3px!important;font-size:10px!important;letter-spacing:.03em}
+.arrow{color:#a88b8a!important}
+.notebook-theme-scope .answer{background:#fffdf9;border-top:1px solid #eee4dc!important;color:#5d554f!important;padding:8px 20px 19px!important;font-size:14px!important}
+.answer p{margin:12px 0!important}
+.answer .notebook-theme-scope .key{color:#9a6978}
+.editor-tools{display:none!important}
+.editor-panel{
+ background:#fffdf8!important;border:1px solid #e4d7cf!important;border-radius:5px!important;
+ box-shadow:var(--shadow)!important;padding:22px!important;margin:18px 0!important;
+}
+.editor-panel label{font-size:12px!important;color:#7d6c66!important;font-weight:650!important}
+.notebook-theme-scope .editor-panel input,.notebook-theme-scope .editor-panel textarea,.notebook-theme-scope .editor-panel select{
+ background:#fffefa!important;border:1px solid #dfd2c9!important;border-radius:4px!important;
+ padding:11px 12px!important;color:#514943!important;outline:none;
+}
+.editor-panel input:focus,.editor-panel textarea:focus,.editor-panel select:focus{border-color:#b68b98!important;box-shadow:0 0 0 3px #f3e7e9}
+.toolbtn{border:1px solid #d9c9c3!important;border-radius:4px!important;background:#fffaf5!important;color:#806b68!important;padding:9px 14px!important;font-size:12px!important}
+.toolbtn.primary{background:#a96e7e!important;border-color:#a96e7e!important;color:white!important}
+.toolbtn:hover{filter:brightness(.98);transform:translateY(-1px)}
+.theme-presets button{border:1px solid #e2d5cc!important;border-radius:4px!important;background:#fbf6f0!important;color:#76665f!important;padding:9px 12px!important}
+.flashcard{border:1px solid #e0d2ca!important;border-radius:7px!important;background:linear-gradient(145deg,#fffdf8,#f7eee8)!important;box-shadow:var(--shadow)!important}
+.flash-label,.flash-kicker{color:#a77884!important;letter-spacing:.16em!important}
+.flash-controls{gap:9px!important}
+.workspace-view{margin-bottom:24px}
+#workspaceDynamic{background:transparent}
+button,a,summary{ -webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid rgba(169,110,126,.35)!important;outline-offset:2px!important}
+@media(max-width:980px){
+ .app-sidebar{width:235px!important}
+ .wrap{width:calc(100% - 270px)!important;margin-left:255px!important;margin-right:15px!important}
+ .hero{padding:30px!important}
+}
+@media(max-width:700px){
+ .app-sidebar{transform:translateX(-105%);transition:transform .25s ease;width:280px!important}
+ .app-sidebar.open{transform:translateX(0)}
+ .mobile-menu{display:grid!important;position:fixed;left:13px;top:13px;z-index:120;width:42px;height:42px;border:1px solid #e2d3ce;border-radius:5px;background:#fffaf5;color:#8d6873;box-shadow:0 4px 14px #5a44331a}
+ .wrap{width:auto!important;margin:0!important;padding:0 15px 70px!important}
+ .studio-topbar{height:66px;padding-left:50px;margin-bottom:18px}
+ .studio-topmeta{display:none}
+ .hero{padding:27px 22px!important;margin-bottom:23px!important}
+ .hero:after{right:10px;top:-10px;font-size:130px}
+ h1{font-size:29px!important}
+ .grid{grid-template-columns:1fr!important}
+ .navcard{min-height:96px}
+ .section{margin-top:32px!important}
+ .editor-panel{padding:16px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* ===== Four genuinely distinct visual identities ===== */
+:root{
+ --bg:#f4f0e7;--card:#fffdf8;--ink:#39332f;--muted:#8b8178;
+ --accent:#a96e7e;--soft:#f4e7e9;--line:#e6d9d0;--gold:#a88755;
+ --hero-a:#eee2e5;--hero-b:#f5e9e8;--hero-c:#eee9f0;
+ --hero-ink:#55454a;--hero-muted:#81716e;
+ --nav-bg:#faf7f0;--card-shadow:rgba(87,64,58,.075);
+ --ornament:rgba(157,112,127,.10);--tag-bg:#f1e8e8;--tag-ink:#9a727d;
+ --button-ink:#fff;--surface-alt:#f8f1eb;
+}
+body{background:var(--bg)!important;color:var(--ink)!important;transition:background .35s,color .35s}
+.app-sidebar{background:color-mix(in srgb,var(--nav-bg) 94%,transparent)!important;border-color:var(--line)!important}
+.hero{
+ background:
+  radial-gradient(circle at 88% 18%,color-mix(in srgb,var(--accent) 14%,transparent) 0 4px,transparent 5px 100%),
+  linear-gradient(112deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c))!important;
+ border-color:var(--line)!important;box-shadow:0 12px 34px var(--card-shadow)!important;
+}
+.hero:after{color:var(--ornament)!important}
+h1{color:var(--hero-ink)!important}
+.eyebrow{color:var(--accent)!important}
+.sub{color:var(--hero-muted)!important}
+.pill{color:var(--muted)!important;border-color:var(--line)!important}
+.navcard,.item,.editor-panel{background:var(--card)!important;border-color:var(--line)!important}
+.navcard{box-shadow:0 5px 18px var(--card-shadow)!important}
+.navcard:hover,.item[open]{border-color:var(--accent)!important}
+.notebook-theme-scope .navnum,.notebook-theme-scope .count,.notebook-theme-scope .qtag{color:var(--accent)!important}
+.notebook-theme-scope .count,.notebook-theme-scope .qtag{background:var(--soft)!important}
+.notebook-theme-scope .navtitle,.notebook-theme-scope h2,.notebook-theme-scope h3,.notebook-theme-scope summary{color:var(--ink)!important}
+.notebook-theme-scope .navdesc,.notebook-theme-scope .editor-hint{color:var(--muted)!important}
+.notebook-theme-scope .answer{color:var(--ink)!important;border-color:var(--line)!important}
+.notebook-theme-scope .key{color:var(--accent)!important}
+.notebook-theme-scope .note,.notebook-theme-scope .exam{background:var(--surface-alt)!important;border-color:var(--line)!important}
+.notebook-theme-scope .toolbtn.primary,.notebook-theme-scope .backtop{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--button-ink)!important}
+.notebook-theme-scope .toolbtn:not(.primary){background:var(--card)!important;border-color:var(--line)!important;color:var(--accent)!important}
+.side-link.active{background:var(--soft)!important;border-color:var(--line)!important;color:var(--accent)!important}
+.side-link:hover{background:var(--soft)!important}
+.notebook-theme-scope .studio-seal{border-color:var(--accent)!important;color:var(--accent)!important}
+.notebook-theme-scope .studio-brand b{color:var(--hero-ink)!important}
+.notebook-theme-scope .editor-panel input,.notebook-theme-scope .editor-panel textarea,.notebook-theme-scope .editor-panel select{background:var(--card)!important;border-color:var(--line)!important;color:var(--ink)!important}
+.theme-presets button{border-radius:5px!important;transition:.2s}
+.theme-presets button:hover{transform:translateY(-2px);box-shadow:0 5px 14px var(--card-shadow)}
+/* 晴空蓝：清新、通透、明亮，采用天空渐层与轻盈圆角 */
+.notebook-theme-scope[data-theme="blue"]{
+ --bg:#edf6fc;--card:#ffffff;--ink:#29445b;--muted:#7890a3;
+ --accent:#398fca;--soft:#e0f1fb;--line:#d4e6f1;--gold:#d2a45d;
+ --hero-a:#cfeaff;--hero-b:#e8f6ff;--hero-c:#f5fbff;
+ --hero-ink:#244968;--hero-muted:#66849b;--nav-bg:#f5fbff;
+ --card-shadow:rgba(55,119,158,.10);--ornament:rgba(57,143,202,.13);
+ --tag-bg:#e0f1fb;--tag-ink:#397eaa;--surface-alt:#f1f9fd;
+}
+.notebook-theme-scope[data-theme="blue"] .hero{border-radius:20px!important}
+.notebook-theme-scope[data-theme="blue"] .hero:after{content:"☼";font:150px/1 Georgia,serif;right:45px;top:-10px;color:rgba(57,143,202,.13)!important}
+.notebook-theme-scope[data-theme="blue"] .navcard{border-radius:13px!important}
+.notebook-theme-scope[data-theme="blue"] .navcard:before{background:#8bc6e7}
+.notebook-theme-scope[data-theme="blue"] .studio-seal{background:#e2f3fc}
+.notebook-theme-scope[data-theme="blue"] .side-link.active{border-radius:18px!important}
+/* 樱花粉：温柔可爱，但避免整页过度甜腻 */
+.notebook-theme-scope[data-theme="pink"]{
+ --bg:#fbf0f3;--card:#fffdfd;--ink:#59434b;--muted:#a1848e;
+ --accent:#cf7898;--soft:#f8e3eb;--line:#ecd5df;--gold:#c69b69;
+ --hero-a:#f8dce8;--hero-b:#fff0f4;--hero-c:#f3e8f4;
+ --hero-ink:#70495a;--hero-muted:#9b7180;--nav-bg:#fff7f9;
+ --card-shadow:rgba(164,93,122,.09);--ornament:rgba(207,120,152,.13);
+ --tag-bg:#f8e3eb;--tag-ink:#ad6482;--surface-alt:#fff5f7;
+}
+.notebook-theme-scope[data-theme="pink"] .hero{border-radius:25px!important}
+.notebook-theme-scope[data-theme="pink"] .hero:after{content:"♡";font:170px/1 Georgia,serif;right:45px;top:-20px;color:rgba(207,120,152,.15)!important}
+.notebook-theme-scope[data-theme="pink"] .navcard{border-radius:15px!important}
+.notebook-theme-scope[data-theme="pink"] .navcard:before{background:#df9db5}
+.notebook-theme-scope[data-theme="pink"] .studio-seal{background:#f9e4ec}
+/* 墨白：克制、理性、无糖感，以黑白灰和强留白为主 */
+.notebook-theme-scope[data-theme="mono"]{
+ --bg:#f1f1ef;--card:#fff;--ink:#252525;--muted:#777;
+ --accent:#343434;--soft:#e9e9e7;--line:#d8d8d5;--gold:#777;
+ --hero-a:#e7e7e4;--hero-b:#f6f6f3;--hero-c:#dededb;
+ --hero-ink:#202020;--hero-muted:#666;--nav-bg:#f8f8f6;
+ --card-shadow:rgba(0,0,0,.055);--ornament:rgba(0,0,0,.07);
+ --tag-bg:#e9e9e7;--tag-ink:#444;--surface-alt:#f4f4f1;--button-ink:#fff;
+}
+.notebook-theme-scope[data-theme="mono"] .hero{border-radius:2px!important;box-shadow:none!important;border:1px solid #bdbdb8!important}
+.notebook-theme-scope[data-theme="mono"] .hero:after{content:"01";font:italic 130px/1 Georgia,serif;right:42px;top:5px;color:rgba(0,0,0,.055)!important}
+.notebook-theme-scope[data-theme="mono"] .navcard{border-radius:2px!important;box-shadow:none!important}
+.notebook-theme-scope[data-theme="mono"] .navcard:before{background:#555}
+.notebook-theme-scope[data-theme="mono"] .item{border-radius:2px!important;box-shadow:none!important}
+.notebook-theme-scope[data-theme="mono"] .side-link.active{border-radius:2px!important}
+.notebook-theme-scope[data-theme="mono"] .studio-seal{border-radius:2px!important;background:#e8e8e5}
+/* 羊皮纸：旧书页、墨绿和陶土色，偏复古书房 */
+.notebook-theme-scope[data-theme="cream"]{
+ --bg:#f2ecdf;--card:#fffaf0;--ink:#4c4336;--muted:#8d806c;
+ --accent:#71856c;--soft:#e8eddf;--line:#ddd2bd;--gold:#a87a45;
+ --hero-a:#e8dfcb;--hero-b:#f4eddf;--hero-c:#e4e8d9;
+ --hero-ink:#4b4938;--hero-muted:#827862;--nav-bg:#f8f2e6;
+ --card-shadow:rgba(91,76,51,.08);--ornament:rgba(111,132,101,.12);
+ --tag-bg:#e8eddf;--tag-ink:#62785d;--surface-alt:#f7f0e3;
+}
+.notebook-theme-scope[data-theme="cream"] .hero{border-radius:3px!important;border:1px solid #d6c9ad!important}
+.notebook-theme-scope[data-theme="cream"] .hero:after{content:"✧";font:160px/1 Georgia,serif;right:45px;top:-15px;color:rgba(111,132,101,.15)!important}
+.notebook-theme-scope[data-theme="cream"] .navcard{border-radius:3px!important}
+.notebook-theme-scope[data-theme="cream"] .navcard:before{background:#8e9d7d}
+.notebook-theme-scope[data-theme="cream"] .studio-seal{background:#e8eddf;border-color:#c9d0bb}
+
+
+.notebook-theme-scope[data-theme="custom"]{
+ --hero-a:color-mix(in srgb,var(--accent) 18%,white);
+ --hero-b:color-mix(in srgb,var(--accent) 9%,white);
+ --hero-c:color-mix(in srgb,var(--bg) 82%,white);
+ --hero-ink:var(--ink);--hero-muted:var(--muted);
+ --nav-bg:color-mix(in srgb,var(--bg) 78%,white);
+ --soft:color-mix(in srgb,var(--accent) 13%,white);
+ --line:color-mix(in srgb,var(--accent) 18%,#dedede);
+ --ornament:color-mix(in srgb,var(--accent) 18%,transparent);
+}
+.theme-presets button.selected{outline:2px solid var(--accent);outline-offset:2px}
+
+
+/* ===== Reference-inspired palettes: each theme changes the whole visual language ===== */
+body{background:
+  radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 34%),
+  radial-gradient(ellipse at 95% 16%,color-mix(in srgb,var(--hero-a) 72%,transparent),transparent 32%),
+  var(--bg)!important}
+body:before{opacity:.12;background-image:radial-gradient(color-mix(in srgb,var(--ink) 15%,transparent) .55px,transparent .65px)}
+.app-sidebar{background:color-mix(in srgb,var(--nav-bg) 96%,transparent)!important}
+.notebook-theme-scope .hero{background:linear-gradient(118deg,var(--hero-a),var(--hero-b) 58%,var(--hero-c))!important}
+.hero:after{color:var(--ornament)!important}
+.navcard:before{background:var(--accent)!important}
+.notebook-theme-scope .studio-seal{background:var(--soft)!important}
+.toolbtn,.theme-presets button,.side-link,.item-actions button{transition:background .22s,color .22s,border-color .22s,transform .22s}
+.theme-presets button{background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.theme-presets button.selected{background:var(--soft)!important;color:var(--accent)!important;border-color:var(--accent)!important}
+.notebook-theme-scope .toolbtn.primary,.notebook-theme-scope .backtop{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--button-ink,#fff)!important}
+.notebook-theme-scope .toolbtn:not(.primary){background:var(--card)!important;color:var(--accent)!important;border-color:var(--line)!important}
+.answer mark,.answer .user-mark{background:var(--highlight,#d8eff8)!important;color:var(--ink)!important}
+
+/* 瓦尔登湖：湖水青、薄荷绿与奶油白 */
+.notebook-theme-scope[data-theme="walden"]{
+ --bg:#F9F7EA;--card:#FFFFFF;--ink:#286F91;--muted:#6F929E;
+ --accent:#399FC2;--soft:#CCE7D9;--line:#B5DAE9;--gold:#D8B66D;
+ --hero-a:#CAEBED;--hero-b:#D8F0EA;--hero-c:#B5DAE9;
+ --hero-ink:#398FB0;--hero-muted:#6395A7;--nav-bg:#F8F7EB;
+ --card-shadow:rgba(52,137,166,.10);--ornament:rgba(57,143,202,.20);
+ --tag-bg:#CCE7D9;--tag-ink:#287D9F;--surface-alt:#EFF8F3;--button-ink:#fff;--highlight:#C8EAF4;
+}
+.notebook-theme-scope[data-theme="walden"] .hero{border-radius:24px!important}
+.notebook-theme-scope[data-theme="walden"] .hero:after{content:"〰";font:italic 150px/1 Georgia,serif;right:38px;top:0}
+.notebook-theme-scope[data-theme="walden"] .navcard{border-radius:17px!important}
+
+/* 薄荷曼波：薄荷青绿打底，豆沙棕文字，少量樱粉点缀 */
+.notebook-theme-scope[data-theme="mint"]{
+ --bg:#F9F7EA;--card:#FFFEF8;--ink:#76584F;--muted:#9A8279;
+ --accent:#8D6C63;--soft:#FCD3D5;--line:#D9C8B9;--gold:#B99B69;
+ --hero-a:#CFE4DD;--hero-b:#DDF0E8;--hero-c:#F9F4EA;
+ --hero-ink:#8D6C63;--hero-muted:#9A766D;--nav-bg:#F8F5EA;
+ --card-shadow:rgba(112,83,73,.09);--ornament:rgba(255,255,255,.55);
+ --tag-bg:#FCD3D5;--tag-ink:#8D6C63;--surface-alt:#F3EDE2;--button-ink:#fff;--highlight:#F9D9D8;
+}
+.notebook-theme-scope[data-theme="mint"] .hero{border-radius:20px!important}
+.notebook-theme-scope[data-theme="mint"] .hero:after{content:"﹏";font:italic 160px/1 Georgia,serif;right:42px;top:-2px;color:rgba(255,255,255,.58)!important}
+.notebook-theme-scope[data-theme="mint"] .navcard{border-radius:12px!important}
+
+/* 美式复古：湖蓝、珊瑚红、复古钴蓝与奶油黄 */
+.notebook-theme-scope[data-theme="retro"]{
+ --bg:#F8F4E6;--card:#FFFCF0;--ink:#354F88;--muted:#7C8290;
+ --accent:#4962A3;--soft:#F6DE88;--line:#D8D5BD;--gold:#E5B95F;
+ --hero-a:#78BBD3;--hero-b:#83C5D8;--hero-c:#F3DB83;
+ --hero-ink:#FFF0A8;--hero-muted:#36538F;--nav-bg:#F8F2E2;
+ --card-shadow:rgba(53,79,136,.11);--ornament:rgba(48,69,145,.55);
+ --tag-bg:#F08080;--tag-ink:#344E89;--surface-alt:#FFF4D0;--button-ink:#fff;--highlight:#F7E39A;
+}
+.notebook-theme-scope[data-theme="retro"] .hero{border-radius:8px!important;border:0!important}
+.notebook-theme-scope[data-theme="retro"] .hero:after{content:"〰";font:italic 160px/1 Georgia,serif;right:35px;top:-5px;color:rgba(49,69,145,.62)!important}
+.notebook-theme-scope[data-theme="retro"] .navcard{border-radius:8px!important}
+.notebook-theme-scope[data-theme="retro"] .navcard:before{background:#F08080!important}
+
+/* 先帝最爱：柔粉主色与浅天蓝撞色，甜而不腻 */
+.notebook-theme-scope[data-theme="pink"]{
+ --bg:#FAF5EA;--card:#FFFCF8;--ink:#B84F70;--muted:#A87983;
+ --accent:#E96F8C;--soft:#F5C7C9;--line:#EBCFD0;--gold:#D9A56D;
+ --hero-a:#F5C7C9;--hero-b:#F9D8D8;--hero-c:#B9D9EA;
+ --hero-ink:#FFF9F4;--hero-muted:#B85B75;--nav-bg:#FFF8F3;
+ --card-shadow:rgba(204,103,132,.10);--ornament:rgba(185,217,234,.85);
+ --tag-bg:#FCE4E4;--tag-ink:#D45E7B;--surface-alt:#FFF0EF;--button-ink:#fff;--highlight:#F8D8E0;
+}
+.notebook-theme-scope[data-theme="pink"] .hero{border-radius:24px!important}
+.notebook-theme-scope[data-theme="pink"] .hero:after{content:"♡";font:170px/1 Georgia,serif;right:42px;top:-15px;color:rgba(185,217,234,.9)!important}
+.notebook-theme-scope[data-theme="pink"] .navcard{border-radius:18px!important}
+.notebook-theme-scope[data-theme="pink"] .navcard:before{background:#B9D9EA!important}
+
+/* 青提芭乐：粉、荧光青提绿与玫红，活泼清亮 */
+.notebook-theme-scope[data-theme="guava"]{
+ --bg:#FFF7EA;--card:#FFFCF3;--ink:#A94D70;--muted:#8E9275;
+ --accent:#F05F91;--soft:#E4F6A9;--line:#DDE6B6;--gold:#E8C66D;
+ --hero-a:#FED0D6;--hero-b:#F9D8DC;--hero-c:#E4F6A9;
+ --hero-ink:#E45F89;--hero-muted:#A96B7A;--nav-bg:#FFF7EB;
+ --card-shadow:rgba(212,92,139,.10);--ornament:rgba(190,235,115,.85);
+ --tag-bg:#E4F6A9;--tag-ink:#779B62;--surface-alt:#F7F8E7;--button-ink:#fff;--highlight:#FBD8DE;
+}
+.notebook-theme-scope[data-theme="guava"] .hero{border-radius:22px!important}
+.notebook-theme-scope[data-theme="guava"] .hero:after{content:"〰";font:italic 160px/1 Georgia,serif;right:38px;top:-5px;color:#C4E978!important}
+.notebook-theme-scope[data-theme="guava"] .navcard{border-radius:18px!important}
+.notebook-theme-scope[data-theme="guava"] .navcard:before{background:#BDDE93!important}
+
+/* 椰风海岛：雾霾蓝、深海蓝、鼠尾草绿和沙色 */
+.notebook-theme-scope[data-theme="island"]{
+ --bg:#F8F5E9;--card:#FFFCF4;--ink:#225DAB;--muted:#7188A1;
+ --accent:#225DAB;--soft:#CADEC3;--line:#D6DCCB;--gold:#CBAF98;
+ --hero-a:#95B4E0;--hero-b:#A9C2E5;--hero-c:#CADEC3;
+ --hero-ink:#225DAB;--hero-muted:#526F9C;--nav-bg:#F6F4E8;
+ --card-shadow:rgba(34,93,171,.10);--ornament:rgba(225,241,178,.8);
+ --tag-bg:#CADEC3;--tag-ink:#527B6D;--surface-alt:#F0F3E9;--button-ink:#fff;--highlight:#D8E7F7;
+}
+.notebook-theme-scope[data-theme="island"] .hero{border-radius:24px!important}
+.notebook-theme-scope[data-theme="island"] .hero:after{content:"〰";font:italic 160px/1 Georgia,serif;right:38px;top:-5px;color:#E1F1B2!important}
+.notebook-theme-scope[data-theme="island"] .navcard{border-radius:14px!important}
+
+/* 浮光跃金：灰豆绿、暖金、浅陶土，安静但有质感 */
+.notebook-theme-scope[data-theme="sage"]{
+ --bg:#F7F4E8;--card:#FFFCF3;--ink:#607D6D;--muted:#8C8A75;
+ --accent:#6F927E;--soft:#F1D996;--line:#D8D8C4;--gold:#C6A86D;
+ --hero-a:#C8D4C0;--hero-b:#D7DDC9;--hero-c:#F1D996;
+ --hero-ink:#587765;--hero-muted:#7D8977;--nav-bg:#F4F2E5;
+ --card-shadow:rgba(88,112,91,.10);--ornament:rgba(241,217,150,.9);
+ --tag-bg:#F1D996;--tag-ink:#81734F;--surface-alt:#F1F1E5;--button-ink:#fff;--highlight:#F5E6B8;
+}
+.notebook-theme-scope[data-theme="sage"] .hero{border-radius:5px!important;border:1px solid #D5D8C7!important}
+.notebook-theme-scope[data-theme="sage"] .hero:after{content:"✧";font:160px/1 Georgia,serif;right:40px;top:-8px;color:#F1D996!important}
+.notebook-theme-scope[data-theme="sage"] .navcard{border-radius:5px!important}
+
+/* 海盐葡萄：雾紫、深葡萄紫与奶油白 */
+.notebook-theme-scope[data-theme="grape"]{
+ --bg:#F8F4E9;--card:#FFFCF5;--ink:#302B58;--muted:#827795;
+ --accent:#66558D;--soft:#E8E0EE;--line:#D8D0E1;--gold:#C6AD8D;
+ --hero-a:#B6A9C8;--hero-b:#C6B9D1;--hero-c:#EFE4D4;
+ --hero-ink:#302B58;--hero-muted:#75668D;--nav-bg:#F5F0E8;
+ --card-shadow:rgba(69,54,105,.10);--ornament:rgba(255,248,222,.9);
+ --tag-bg:#E8E0EE;--tag-ink:#66558D;--surface-alt:#F3EDF2;--button-ink:#fff;--highlight:#E7DDF0;
+}
+.notebook-theme-scope[data-theme="grape"] .hero{border-radius:18px!important}
+.notebook-theme-scope[data-theme="grape"] .hero:after{content:"〰";font:italic 160px/1 Georgia,serif;right:38px;top:-5px;color:#FFF6DF!important}
+.notebook-theme-scope[data-theme="grape"] .navcard{border-radius:12px!important}
+
+/* 黑白极简：去装饰、硬朗边界、克制对比 */
+.notebook-theme-scope[data-theme="mono"]{
+ --bg:#F3F3F0;--card:#FFFFFF;--ink:#222222;--muted:#777777;
+ --accent:#292929;--soft:#E7E7E4;--line:#D1D1CE;--gold:#666666;
+ --hero-a:#E4E4E1;--hero-b:#F7F7F4;--hero-c:#DADAD7;
+ --hero-ink:#202020;--hero-muted:#666666;--nav-bg:#F7F7F5;
+ --card-shadow:rgba(0,0,0,.045);--ornament:rgba(0,0,0,.08);
+ --tag-bg:#E7E7E4;--tag-ink:#333333;--surface-alt:#F0F0ED;--button-ink:#fff;--highlight:#E3E3E3;
+}
+.notebook-theme-scope[data-theme="mono"] .hero{border-radius:2px!important;box-shadow:none!important;border:1px solid #BDBDB8!important}
+.notebook-theme-scope[data-theme="mono"] .hero:after{content:"01";font:italic 130px/1 Georgia,serif;right:42px;top:5px;color:rgba(0,0,0,.055)!important}
+.notebook-theme-scope[data-theme="mono"] .navcard,.notebook-theme-scope[data-theme="mono"] .item{border-radius:2px!important;box-shadow:none!important}
+.notebook-theme-scope[data-theme="mono"] .navcard:before{background:#555!important}
+
+
+.palette-save-row{display:flex;gap:8px;align-items:center}
+.palette-save-row input{min-width:0;flex:1}
+.saved-palette-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin:10px 0}
+.saved-palette{display:flex;align-items:center;gap:8px;min-width:0;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.saved-palette-swatches{display:flex;flex-shrink:0}
+.saved-palette-swatches i{width:15px;height:15px;border-radius:50%;border:1px solid #0001;margin-left:-3px}
+.saved-palette-name{font-size:12px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.saved-palette button{border:0;background:var(--soft);color:var(--accent);border-radius:7px;padding:5px 7px;font-size:11px}
+.saved-palette button.delete{background:transparent;color:var(--muted);padding:4px}
+
+
+/* 背诵卡片修复：按内容自然撑开，长答案完整显示 */
+#flashcardView .flashcard{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr);
+  min-height:340px!important;
+  height:auto!important;
+  perspective:1400px;
+  overflow:visible!important;
+  cursor:pointer;
+}
+#flashcardView .flash-face{
+  position:relative!important;
+  inset:auto!important;
+  grid-area:1 / 1;
+  width:100%;
+  min-width:0;
+  min-height:340px!important;
+  height:auto!important;
+  box-sizing:border-box;
+  overflow:visible!important;
+  padding:66px 30px 34px!important;
+  border-radius:22px!important;
+  align-self:stretch;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+#flashcardView .flash-front{transform:rotateY(0);z-index:2}
+#flashcardView .flash-back{transform:rotateY(180deg);z-index:1}
+#flashcardView .flashcard.flipped .flash-front{transform:rotateY(-180deg);z-index:1}
+#flashcardView .flashcard.flipped .flash-back{transform:rotateY(0);z-index:2}
+#flashcardView .flash-category{
+  position:absolute;
+  top:17px;
+  left:19px;
+  display:inline-flex;
+  align-items:center;
+  max-width:calc(100% - 38px);
+  padding:6px 11px;
+  border-radius:999px;
+  background:var(--soft);
+  color:var(--accent);
+  border:1px solid var(--line);
+  font-size:12px;
+  line-height:1.35;
+  font-weight:800;
+  letter-spacing:.02em;
+}
+#flashcardView .flash-label{display:block;margin:0 0 14px!important}
+#flashcardView #flashQuestion{
+  width:100%;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
+#flashcardView #flashAnswer{
+  width:100%;
+  min-width:0;
+  max-height:none!important;
+  overflow:visible!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  line-height:1.9;
+  text-align:left;
+}
+#flashcardView #flashAnswer p{margin:10px 0}
+#flashcardView #flashAnswer ul,
+#flashcardView #flashAnswer ol{padding-left:1.45em;margin:9px 0}
+#flashcardView #flashAnswer li{margin:6px 0}
+#flashcardView #flashAnswer table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}
+#flashcardView #flashAnswer img{max-width:100%;height:auto}
+#flashcardView .flash-hint{margin-top:24px}
+@media(max-width:560px){
+  #flashcardView .flash-face{padding:62px 18px 27px!important;min-height:330px!important}
+  #flashcardView .flash-category{top:14px;left:14px;font-size:11px}
+  #flashcardView #flashQuestion{font-size:20px}
+  #flashcardView #flashAnswer{font-size:15px;line-height:1.85}
+}
+
+
+/* 左侧贴附式导航入口：轻量、柔和，与纸感主题融合 */
+@media(max-width:700px){
+ .mobile-menu{
+   display:grid!important;
+   place-items:center;
+   position:fixed;
+   left:0!important;
+   top:20px!important;
+   z-index:130;
+   width:48px!important;
+   height:44px!important;
+   padding:0!important;
+   border:1px solid color-mix(in srgb,var(--line) 88%,transparent)!important;
+   border-left:0!important;
+   border-radius:0 17px 17px 0!important;
+   background:color-mix(in srgb,var(--card) 91%,transparent)!important;
+   color:var(--accent)!important;
+   box-shadow:0 5px 18px color-mix(in srgb,var(--ink) 10%,transparent)!important;
+   backdrop-filter:blur(14px);
+   font-size:19px;
+   line-height:1;
+   transition:width .2s ease,background .2s ease,box-shadow .2s ease;
+ }
+ .mobile-menu:active{width:53px!important;background:var(--soft)!important}
+ .mobile-menu:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent)!important;outline-offset:2px!important}
+}
+
+
+/* Sidebar information architecture: clear separation between appearance, questions and study tools */
+.app-sidebar .side-group-label{margin-top:18px!important;padding:12px 10px 7px!important;border-top:1px solid color-mix(in srgb,var(--line) 65%,transparent);font-size:10px!important;letter-spacing:.12em!important}
+.app-sidebar .side-group-label:first-of-type{border-top:0;margin-top:8px!important}
+#paletteExtractStatus{min-height:34px;line-height:1.6;padding:8px 10px;border-radius:10px;background:var(--soft);color:var(--muted)}
+
+
+.import-review-backdrop{position:fixed;inset:0;z-index:9999;background:rgba(24,31,40,.48);backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:18px}
+.import-review-dialog{width:min(900px,100%);max-height:90vh;display:flex;flex-direction:column;background:var(--card,#fff);color:var(--ink,#26313b);border:1px solid var(--line,#dce3e8);border-radius:24px;box-shadow:0 24px 80px rgba(20,30,40,.25);overflow:hidden}
+.import-review-head{display:flex;justify-content:space-between;gap:16px;padding:24px 26px 16px;border-bottom:1px solid var(--line,#dce3e8)}
+.import-review-head h3{margin:5px 0 7px;font-size:23px}.import-review-head p{margin:0;color:var(--muted,#78838d);font-size:13px;line-height:1.7}
+.review-close{border:0;background:var(--soft,#f2f5f6);color:var(--ink);width:36px;height:36px;border-radius:50%;font-size:24px;cursor:pointer;flex:none}
+.import-review-list{padding:16px 24px;overflow:auto;display:grid;gap:14px}
+.import-review-row{border:1px solid var(--line,#dce3e8);background:color-mix(in srgb,var(--soft,#f6f7f8) 45%,transparent);border-radius:16px;padding:16px;display:grid;gap:8px}
+.import-review-rowtop{display:flex;justify-content:space-between;align-items:center;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.05em}
+.import-review-row label{font-size:12px;color:var(--muted);margin-top:4px}
+.import-review-row textarea,.import-review-row select,.review-new-category{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;line-height:1.65}
+.import-review-row textarea{min-height:64px;resize:vertical}.import-review-row textarea[data-field="a"]{min-height:88px}
+.review-remove{border:0;background:transparent;color:#b45f65;font-size:12px;cursor:pointer}
+.import-review-foot{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;padding:16px 24px 20px;border-top:1px solid var(--line)}
+@media(max-width:600px){.import-review-backdrop{padding:8px}.import-review-dialog{max-height:94vh;border-radius:18px}.import-review-head{padding:18px}.import-review-list{padding:12px}.import-review-foot{padding:12px;justify-content:stretch}.import-review-foot button{flex:1}.import-review-row{padding:12px}}
+
+
+/* 题库内容专属主题容器：只在进入具体题库时呈现题库配色；网站外壳仍由页面主题控制 */
+#notebookSectionsTheme{--card:var(--card,#fff);}
+#notebookSectionsTheme .section{color:var(--ink);}
+#notebookSectionsTheme .sectionhead{border-color:var(--line);}
+#notebookSectionsTheme .item{background:var(--card);border-color:var(--line);box-shadow:0 5px 18px var(--card-shadow,rgba(40,60,80,.08));}
+#notebookSectionsTheme .item summary{color:var(--ink);}
+#notebookSectionsTheme .navcard{background:var(--card);border-color:var(--line);}
+#notebookSectionsTheme .note{background:var(--surface-alt);border-color:var(--line);color:var(--muted);}
+#notebookSectionsTheme .exam{background:var(--surface-alt);border-left-color:var(--accent);color:var(--ink);}
+#notebookSectionsTheme .warn{background:color-mix(in srgb,var(--gold) 12%,var(--card));border-left-color:var(--gold);color:var(--ink);}
+#notebookSectionsTheme .count,#notebookSectionsTheme .qtag{background:var(--soft);color:var(--accent);}
+#notebookSectionsTheme .key{color:var(--accent);}
+
+/* 页面主题：只作用于网站外层框架，不覆盖笔记本内容主题 */
+body[data-page-theme="paper"] .app-sidebar{background:#f4f0e8!important;color:#51483e!important;border-right:1px solid #ddd3c5}
+body[data-page-theme="paper"] .studio-topbar{background:#eee7dc!important;color:#5b5148!important}
+body[data-page-theme="sky"] .app-sidebar{background:#e7f3fb!important;color:#31536b!important;border-right:1px solid #cbdfea}
+body[data-page-theme="sky"] .studio-topbar{background:#dceefa!important;color:#31536b!important}
+body[data-page-theme="night"] .app-sidebar{background:#202631!important;color:#e8edf3!important;border-right:1px solid #394453}
+body[data-page-theme="night"] .app-sidebar .side-link{color:#e0e7ef!important}
+body[data-page-theme="night"] .app-sidebar .side-link:hover,body[data-page-theme="night"] .app-sidebar .side-link.active{background:#303b4b!important;color:#fff!important}
+body[data-page-theme="night"] .studio-topbar{background:#1b222c!important;color:#e5ebf2!important}
+
+
+
+/* 页面主题覆盖整张网站外层画布；题库内部主题由当前题库单独控制 */
+body[data-page-theme="paper"]{background:#f3eee5!important;color:#51483e}
+body[data-page-theme="paper"] .wrap{background:linear-gradient(145deg,#f8f4ec,#eee8df)!important}
+body[data-page-theme="sky"]{background:#eaf4fa!important;color:#31536b}
+body[data-page-theme="sky"] .wrap{background:linear-gradient(145deg,#f4faff,#e5f1f8)!important}
+body[data-page-theme="night"]{background:#151b24!important;color:#e8edf3}
+body[data-page-theme="night"] .wrap{background:linear-gradient(145deg,#202936,#171e28)!important;color:#e8edf3}
+body[data-page-theme="night"] .studio-brand,body[data-page-theme="night"] .studio-topmeta{color:#e8edf3!important}
+
+/* 独立自由笔记空间：纸张编辑器不受题库主题覆盖 */
+.writing-space{margin:18px 0 40px;color:#303b48}.writing-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;padding:30px 32px;background:linear-gradient(120deg,#edf4f1,#f8f1e8);border:1px solid #dce5dd;border-radius:22px;margin-bottom:18px}.writing-kicker{font-size:10px;letter-spacing:.2em;color:#7c9589;font-weight:800}.writing-heading h2{font:600 30px Georgia,serif;margin:8px 0;color:#33443b}.writing-heading p{margin:0;color:#78867e;font-size:13px}.writing-notebook-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.writing-book-card{padding:20px;border:1px solid #e5e1d8;border-radius:16px;background:#fffdf8;box-shadow:0 8px 25px #3440540b;min-height:145px;display:flex;flex-direction:column;justify-content:space-between}.writing-book-card h3{margin:8px 0;font:600 21px Georgia,serif}.writing-book-card p{color:#8b918b;font-size:12px}.writing-editor-top{display:flex;align-items:center;gap:14px;margin:0 0 14px}.writing-editor-top>div{display:flex;flex-direction:column;gap:3px;flex:1}.writing-editor-top strong{font-size:18px}.writing-editor-top span{font-size:11px;color:#8a9691}.writing-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:start}.writing-note-list{background:#f7f7f2;border:1px solid #e6e7df;border-radius:14px;padding:12px;min-height:450px}.writing-list-title{font-size:11px;letter-spacing:.12em;color:#849087;padding:8px}.writing-note-item{padding:11px 12px;border-radius:9px;cursor:pointer;font-size:13px;color:#5f6c64;margin:3px 0}.writing-note-item.active{background:#e4eee7;color:#385746;font-weight:700}.writing-main{min-width:0}.writing-toolbar,.writing-custom-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px;background:#f7f7f3;border:1px solid #e8e6de;border-radius:13px;margin-bottom:12px}.writing-toolbar input:not([type=color]),.writing-toolbar select{padding:8px 10px;border:1px solid #dddcd3;border-radius:8px;background:white;color:#44514a}.writing-toolbar #writingTitle{flex:1;min-width:150px;font-weight:650}.writing-toolbar label,.writing-custom-row label{font-size:11px;color:#78847d;display:flex;align-items:center;gap:5px}.writing-toolbar input[type=color]{width:28px;height:28px;border:0;background:transparent;padding:0}.writing-paper{display:block;box-sizing:border-box;width:100%;min-height:68vh;overflow:auto;border:1px solid #e3e0d7;border-radius:4px;padding:42px 48px;color:#344054;line-height:1.9;font-family:Georgia,'Noto Serif SC',serif;outline:none;box-shadow:0 8px 26px #3440540c;background-color:#fffdf8;background-size:24px 24px}.writing-paper[contenteditable="true"]:empty:before{content:attr(data-placeholder);color:#a3a69f;pointer-events:none}.writing-paper[contenteditable="true"] img{display:block;max-width:100%;height:auto;max-height:720px;object-fit:contain;margin:14px 0;border-radius:8px;box-shadow:0 3px 14px #28334218}.writing-paper[contenteditable="true"] p{margin:0 0 .7em}.writing-paper.grid-paper{background-image:linear-gradient(#dce5e9 1px,transparent 1px),linear-gradient(90deg,#dce5e9 1px,transparent 1px)}.writing-paper.ruled-paper{background-image:linear-gradient(transparent calc(100% - 1px),#dce5e9 1px);background-size:100% 32px}.writing-paper.dot-paper{background-image:radial-gradient(#cbd8d9 .8px,transparent .8px);background-size:22px 22px}.writing-paper.blank-paper{background-image:none}.writing-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 2px;color:#8b9690;font-size:11px}.toolbtn.danger{color:#b45c61;border-color:#e8caca}@media(max-width:700px){.writing-heading{padding:22px;align-items:flex-start;flex-direction:column}.writing-layout{grid-template-columns:1fr}.writing-note-list{min-height:0}.writing-paper{padding:25px 20px;min-height:62vh}.writing-toolbar{align-items:flex-start}.writing-toolbar #writingTitle{flex-basis:100%}.writing-editor-top{flex-wrap:wrap}}
+
+
+.reference-palette-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 14px}
+.reference-palette-grid button{display:flex;align-items:center;gap:9px;min-width:0;padding:9px;border:1px solid #e5dfe0;border-radius:11px;background:#fffdfb;color:#655c62;font-size:12px;cursor:pointer;text-align:left}
+.reference-palette-grid i{display:flex;flex:0 0 74px;height:25px;border-radius:7px;overflow:hidden;background:linear-gradient(90deg,var(--swatches));}
+.reference-palette-grid i{background:linear-gradient(90deg,var(--swatches))}
+@media(max-width:520px){.reference-palette-grid{grid-template-columns:1fr 1fr}.reference-palette-grid button{font-size:11px;padding:7px}.reference-palette-grid i{flex-basis:58px;height:22px}}
+body[data-page-theme="palette"]{background:linear-gradient(145deg,var(--page-bg,#f4f5f7),var(--page-soft,#e9eff4))!important;color:var(--page-ink,#39495a)}
+body:not(.inside-notebook)[data-page-theme="palette"] .wrap{background:linear-gradient(145deg,var(--page-bg,#f4f5f7),var(--page-soft,#e9eff4))!important}
+body[data-page-theme="palette"] .app-sidebar{background:color-mix(in srgb,var(--page-soft,#e9eff4) 92%,white)!important;border-color:color-mix(in srgb,var(--page-accent,#7898b8) 22%,white)!important}
+body[data-page-theme="palette"] .studio-topbar{background:color-mix(in srgb,var(--page-soft,#e9eff4) 86%,white)!important;color:var(--page-ink,#39495a)!important}
+
+/* 页面主题只负责网站外层与笔记本入口页；进入具体题库后，内部主题由 .notebook-theme-scope 独立控制 */
+body[data-page-theme="palette"]{
+ --page-line:color-mix(in srgb,var(--page-accent,#7898b8) 22%,white);
+ --page-card:#fffdfb;--page-muted:color-mix(in srgb,var(--page-ink,#39495a) 55%,white);
+}
+body:not(.inside-notebook)[data-page-theme="palette"] .hero{background:linear-gradient(118deg,var(--page-hero-a),var(--page-hero-b) 58%,var(--page-hero-c,var(--page-bg)))!important;border:1px solid var(--page-line)!important;color:var(--page-ink)!important;box-shadow:0 12px 30px color-mix(in srgb,var(--page-accent) 10%,transparent)!important}
+body:not(.inside-notebook)[data-page-theme="palette"] .hero:after{color:var(--page-ornament,var(--page-accent))!important}
+body:not(.inside-notebook)[data-page-theme="palette"] .hero .eyebrow{color:var(--page-accent)!important}
+body:not(.inside-notebook)[data-page-theme="palette"] .hero h1{color:var(--page-ink)!important}
+body:not(.inside-notebook)[data-page-theme="palette"] .hero .sub{color:var(--page-muted)!important}
+body:not(.inside-notebook)[data-page-theme="palette"] .hero .pill{background:color-mix(in srgb,var(--page-card) 82%,transparent)!important;border-color:var(--page-line)!important;color:var(--page-ink)!important}
+body[data-page-theme="palette"] #notebookHome h2{color:var(--page-ink)!important}
+body[data-page-theme="palette"] #notebookHome .editor-hint{color:var(--page-muted)!important}
+body[data-page-theme="palette"] #notebookHome .navcard{background:var(--page-card)!important;border:1px solid var(--page-line)!important;border-left:5px solid var(--page-accent)!important;color:var(--page-ink)!important;box-shadow:0 7px 22px color-mix(in srgb,var(--page-accent) 10%,transparent)!important}
+body[data-page-theme="palette"] #notebookHome .navnum{color:var(--page-accent)!important}
+body[data-page-theme="palette"] #notebookHome .navtitle{color:var(--page-ink)!important}
+body[data-page-theme="palette"] #notebookHome .navdesc{color:var(--page-muted)!important}
+body[data-page-theme="palette"] #notebookHome .toolbtn.primary{background:var(--page-accent)!important;border-color:var(--page-accent)!important;color:#fff!important}
+body[data-page-theme="palette"] #notebookHome .toolbtn:not(.primary){background:var(--page-card)!important;border-color:var(--page-line)!important;color:var(--page-accent)!important}
+body:not(.inside-notebook)[data-page-theme="palette"] .backtop{background:var(--page-accent)!important}
+/* 经典页面主题同样覆盖首页横幅与题库入口卡片 */
+body:not(.inside-notebook)[data-page-theme="paper"] .hero{background:linear-gradient(120deg,#eee4d5,#faf6ee)!important;border-color:#ddd0bd!important}
+body:not(.inside-notebook)[data-page-theme="paper"] .hero h1,body[data-page-theme="paper"] #notebookHome h2{color:#51483e!important}
+body[data-page-theme="paper"] #notebookHome .navcard{background:#fffdf8!important;border-color:#ddd3c5!important}
+body[data-page-theme="paper"] #notebookHome .toolbtn.primary{background:#8c7560!important;border-color:#8c7560!important}
+body:not(.inside-notebook)[data-page-theme="sky"] .hero{background:linear-gradient(120deg,#cfe7f4,#f1f8fc)!important;border-color:#cbdfea!important}
+body:not(.inside-notebook)[data-page-theme="sky"] .hero h1,body[data-page-theme="sky"] #notebookHome h2{color:#31536b!important}
+body[data-page-theme="sky"] #notebookHome .navcard{background:#fbfdff!important;border-color:#cbdfea!important}
+body[data-page-theme="sky"] #notebookHome .toolbtn.primary{background:#5d9fc5!important;border-color:#5d9fc5!important}
+body:not(.inside-notebook)[data-page-theme="night"] .hero{background:linear-gradient(120deg,#293747,#202936)!important;border-color:#394453!important}
+body:not(.inside-notebook)[data-page-theme="night"] .hero h1,body[data-page-theme="night"] #notebookHome h2{color:#e8edf3!important}
+body:not(.inside-notebook)[data-page-theme="night"] .hero .eyebrow,body:not(.inside-notebook)[data-page-theme="night"] .hero .sub,body[data-page-theme="night"] #notebookHome .editor-hint{color:#b6c3d1!important}
+body[data-page-theme="night"] #notebookHome .navcard{background:#242e3b!important;border-color:#394453!important}
+body[data-page-theme="night"] #notebookHome .navtitle{color:#e8edf3!important}
+body[data-page-theme="night"] #notebookHome .navdesc{color:#b6c3d1!important}
+body[data-page-theme="night"] #notebookHome .toolbtn:not(.primary){background:#202936!important;border-color:#526174!important;color:#d9e3ed!important}
+
+/* 页面主题不得触碰具体题库中间内容；具体题库的中间区域仅由笔记本主题控制。 */
+/* 真正隔离：打开具体题库时，中间主内容（含大横幅）只读取当前题库主题；页面主题仍控制侧栏和顶栏。 */
+body.inside-notebook .notebook-theme-scope .hero{
+ background:linear-gradient(118deg,var(--hero-a),var(--hero-b) 58%,var(--hero-c))!important;
+ border:1px solid var(--line)!important;color:var(--hero-ink,var(--ink))!important;
+ box-shadow:0 12px 30px var(--card-shadow,rgba(40,60,80,.08))!important;
+}
+body.inside-notebook .notebook-theme-scope .hero h1{color:var(--hero-ink,var(--ink))!important}
+body.inside-notebook .notebook-theme-scope .hero .eyebrow{color:var(--accent)!important}
+body.inside-notebook .notebook-theme-scope .hero .sub{color:var(--hero-muted,var(--muted))!important}
+body.inside-notebook .notebook-theme-scope .hero .pill{background:var(--card)!important;border-color:var(--line)!important;color:var(--ink)!important}
+body.inside-notebook .notebook-theme-scope .hero:after{color:var(--ornament)!important}
+body.inside-notebook .notebook-theme-scope .navcard{background:var(--card)!important;border-color:var(--line)!important;color:var(--ink)!important}
+body.inside-notebook .notebook-theme-scope .navnum{color:var(--accent)!important}
+body.inside-notebook .notebook-theme-scope .navtitle{color:var(--ink)!important}
+body.inside-notebook .notebook-theme-scope .navdesc{color:var(--muted)!important}
+body.inside-notebook .notebook-theme-scope .item{background:var(--card)!important;border-color:var(--line)!important;color:var(--ink)!important}
+body.inside-notebook .notebook-theme-scope .note,body.inside-notebook .notebook-theme-scope .exam{background:var(--surface-alt)!important;border-color:var(--line)!important;color:var(--muted)!important}
+body.inside-notebook .notebook-theme-scope .sectionhead h2,body.inside-notebook .notebook-theme-scope summary{color:var(--ink)!important}
+body.inside-notebook .notebook-theme-scope .count,body.inside-notebook .notebook-theme-scope .qtag{background:var(--soft)!important;color:var(--accent)!important}
+body.inside-notebook .notebook-theme-scope .toolbtn.primary{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--button-ink,#fff)!important}
+body.inside-notebook .notebook-theme-scope .toolbtn:not(.primary){background:var(--card)!important;border-color:var(--line)!important;color:var(--accent)!important}
+
+/* 题库中间内容与页面外观彻底分层：外层主题不再给题库内容区铺底色。 */
+body.inside-notebook #notebookSectionsTheme{
+  background:var(--bg)!important;
+  color:var(--ink)!important;
+  border-radius:18px;
+  padding:12px 10px 24px;
+  isolation:isolate;
+}
+body.inside-notebook #notebookSectionsTheme .sectionhead h2{color:var(--ink)!important}
+body.inside-notebook #notebookSectionsTheme .item{
+  background:var(--card)!important;
+  border:1px solid var(--line)!important;
+  color:var(--ink)!important;
+  box-shadow:0 5px 18px var(--card-shadow,rgba(40,60,80,.08))!important;
+}
+body.inside-notebook #notebookSectionsTheme .item summary{
+  background:var(--card)!important;color:var(--ink)!important;
+}
+body.inside-notebook #notebookSectionsTheme .item summary:hover{
+  background:var(--surface-alt)!important;
+}
+body.inside-notebook #notebookSectionsTheme .item .qtag{
+  background:var(--soft)!important;color:var(--accent)!important;
+}
+body.inside-notebook #notebookSectionsTheme .item .answer{
+  background:var(--card)!important;color:var(--muted)!important;
+  border-top:1px solid var(--line)!important;
+}
+body.inside-notebook #notebookSectionsTheme .item .key{color:var(--accent)!important}
+
+
+/* 仅恢复展开卡片的配色；字体、字号、行距、间距、尺寸全部沿用原版 */
+body.inside-notebook #notebookSectionsTheme details.item{
+  background:#fffdfb!important;
+  border-color:#526b9d!important;
+}
+body.inside-notebook #notebookSectionsTheme details.item[open]{
+  border-color:#526b9d!important;
+}
+body.inside-notebook #notebookSectionsTheme details.item>summary{
+  background:#f8f2ef!important;
+  color:#344f7d!important;
+  border-bottom-color:#e4ddd3!important;
+}
+body.inside-notebook #notebookSectionsTheme details.item .qtag{
+  background:#f5df82!important;
+  color:#526b9d!important;
+}
+body.inside-notebook #notebookSectionsTheme details.item .arrow{
+  color:#9c8790!important;
+}
+body.inside-notebook #notebookSectionsTheme details.item>.answer{
+  background:#fffdfb!important;
+  color:#405a83!important;
+  border-top-color:#e4ddd3!important;
+}
+body.inside-notebook #notebookSectionsTheme details.item>.answer .key,
+body.inside-notebook #notebookSectionsTheme details.item>.answer b{
+  color:#344f7d!important;
+}
+body.inside-notebook #notebookSectionsTheme details.item>.answer .exam{
+  background:#fff4c9!important;
+  border-left-color:#e4dda9!important;
+  color:#627b91!important;
+}
+body.inside-notebook #notebookSectionsTheme details.item>.answer .warn{
+  background:#fff7e8!important;
+  border-left-color:#e4c58c!important;
+  color:#79684f!important;
+}
+body.inside-notebook #notebookSectionsTheme details.item .answer-tools button,
+body.inside-notebook #notebookSectionsTheme details.item .toolbtn:not(.primary){
+  background:#f1f8fd!important;
+  border-color:#d5e6f2!important;
+  color:#54799b!important;
+}
+body.inside-notebook #notebookSectionsTheme details.item .answer-tools button.clear-highlights{
+  background:#fff!important;
+  border-color:#e2e8eb!important;
+  color:#89939c!important;
+}
+
+
+/* LIVE FIX: when a question notebook is open, the entire central page canvas AND the exposed page gutters use that notebook's own background. The sidebar/top-level shell keep the page theme. */
+body.inside-notebook{
+  background:var(--notebook-canvas-bg,#F8F4E9)!important;
+  background-image:none!important;
+}
+body.inside-notebook:before{
+  background-image:none!important;
+  opacity:0!important;
+}
+body.inside-notebook .wrap{
+  background:var(--notebook-canvas-bg,#F8F4E9)!important;
+  background-image:none!important;
+  color:var(--ink,#39495a);
+}
+</style>
+</head>
+<body>
+<aside class="app-sidebar" id="appSidebar">
+ <div class="side-brand"><div class="brand-mark">✦</div><div><b>Study Space</b><small>我的学习笔记本</small></div></div>
+ <div class="side-group-label">01　外观设置</div>
+ <button class="side-link" onclick="showFeaturePage('page-theme')">◐ <span>页面主题</span></button>
+ <button class="side-link" onclick="showFeaturePage('notebook-theme')">✿ <span>笔记本主题</span></button>
+ <div class="side-group-label">02　独立笔记</div>
+ <button class="side-link" onclick="showFeaturePage('writing')">▧ <span>我的笔记</span></button>
+ <div class="side-group-label">03　题库管理</div>
+ <button class="side-link active" data-view="home" onclick="showFeaturePage('notebooks')">⌂ <span>题库</span></button>
+ <button class="side-link" data-view="mistakes" onclick="showFeaturePage('mistakes')">↺ <span>错题本</span><em id="mistakeCount">0</em></button>
+ <button class="side-link" data-view="favorites" onclick="showFeaturePage('favorites')">☆ <span>收藏夹</span><em id="favoriteCount">0</em></button>
+ <button class="side-link" onclick="showFeaturePage('new-question')">＋ <span>新增题目</span></button>
+ <button class="side-link" onclick="toggleEditMode()">✎ <span>编辑 / 删除题目</span></button>
+ <button class="side-link" onclick="showFeaturePage('categories')">▦ <span>分类管理</span></button>
+ <div class="side-group-label">04　学习工具</div>
+ <button class="side-link" onclick="dailyCheckIn()">☑ <span>每日打卡</span><em id="checkinStatus">未打卡</em></button>
+ <button class="side-link" data-view="daily" onclick="showFeaturePage('daily')">⟳ <span>每日随机复习</span></button>
+ <button class="side-link" onclick="toggleStudyLayout()">▣ <span>卡片背诵模式</span></button>
+ <button class="side-link" onclick="showFeaturePage('import')">⇧ <span>导入资料</span></button>
+ <button class="side-link" onclick="showFeaturePage('export')">⇩ <span>备份 / 导出</span></button>
+ <div class="side-foot">本地学习空间 · 数据保存在此浏览器</div>
+</aside>
+<button class="mobile-menu" onclick="document.getElementById('appSidebar').classList.toggle('open')" aria-label="打开导航">☰</button>
+<div class="wrap" id="top">
+<div class="studio-topbar">
+  <div class="studio-brand"><span class="studio-seal">§</span><span><b>PRIVATE LAW NOTES</b><small>PERSONAL STUDY DESK</small></span></div>
+  <div class="studio-topmeta"><span class="live-dot"></span> 期末复习空间 <span class="topmeta-divider">/</span> 2026 WINTER</div>
+</div>
+<div id="notebookHeroTheme" class="notebook-theme-scope" data-theme="walden">
+<header class="hero">
+ <div class="eyebrow">FINAL REVIEW · INTERNATIONAL PRIVATE LAW</div>
+ <h1>国际私法期末复习</h1>
+ <div class="sub">按题型整理 · 先看题目，点击展开答案 · 补充复习材料单独放在最后</div>
+ <div class="stats"><span class="pill">名词解释：笔记列出8项</span><span class="pill">简答考点：笔记列出5项</span><span class="pill">案例分析：物权＋婚姻</span></div>
+</header>
+</div>
+
+<div id="notebookThemeContent" class="notebook-theme-scope" data-theme="walden">
+<div id="workspaceDynamic" class="workspace-view"></div>
+<div id="homeWorkspace" class="workspace-view" style="display:none">
+<h2>笔记本目录</h2>
+<div class="grid">
+ <a class="navcard" href="#terms"><div class="navnum">01 / TERMS</div><div class="navtitle">名词解释</div><div class="navdesc">8个备选知识点，笔记标注“考5个”</div></a>
+ <a class="navcard" href="#short"><div class="navnum">02 / SHORT ANSWERS</div><div class="navtitle">简答题考点</div><div class="navdesc">冲突规范、外国法查明、法律规避等</div></a>
+ <a class="navcard" href="#cases"><div class="navnum">03 / CASES</div><div class="navtitle">案例分析</div><div class="navdesc">物权法律适用、婚姻冲突规范</div></a>
+ <a class="navcard" href="#choice"><div class="navnum">04 / CHOICE</div><div class="navtitle">选择题考点</div><div class="navdesc">国际民商事条约、冲突规范章节</div></a>
+ <a class="navcard" href="#extra"><div class="navnum">05 / EXTRA</div><div class="navtitle">补充复习</div><div class="navdesc">独立参考内容，不属于常规题型分类</div></a>
+</div>
+</div>
+
+
+</div>
+<div id="notebookHome" class="workspace-view active" style="margin:10px 0 26px">
+ <div class="workspace-head"><div><h2>题库</h2><p class="editor-hint">不同课程分开保存，进入题库后再管理题型和题目。</p></div>
+ <button class="toolbtn primary" onclick="createNotebook()">＋ 新建题库</button></div>
+ <div id="notebookGrid" class="grid"></div>
+</div>
+<div id="notebookThemeScope" class="notebook-theme-scope" data-theme="walden">
+<div id="notebookToolbar" style="display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0">
+ <div><button class="toolbtn" onclick="backToNotebooks()">← 返回题库列表</button> <strong id="activeNotebookTitle"></strong></div>
+ <button class="toolbtn" onclick="renameActiveNotebook()">重命名笔记本</button>
+</div>
+<div class="editor-tools" style="display:none">
+ <button class="toolbtn primary" onclick="showFeaturePage('new-question')">＋ 添加题目</button>
+ <button class="toolbtn" onclick="toggleEditMode()" id="editModeBtn">开启编辑模式</button>
+ <button class="toolbtn" onclick="expandAllQuestions()">全部展开</button>
+ <button class="toolbtn" onclick="collapseAllQuestions()">全部收起</button>
+ <button class="toolbtn primary" id="layoutToggleBtn" onclick="toggleStudyLayout()">切换卡片背诵</button>
+ <button class="toolbtn" onclick="showFeaturePage('import')">导入文档 / PDF</button>
+ <button class="toolbtn" onclick="showFeaturePage('categories')">分类管理</button>
+ <button class="toolbtn" onclick="showFeaturePage('export')">导出当前版本</button><button class="toolbtn" onclick="toggleExportPanel()">分类导出</button>
+</div>
+<div class="editor-panel" id="exportPanel">
+ <h3>分类导出</h3>
+ <label for="exportCategory">选择要导出的题库分类</label>
+ <select id="exportCategory" class="toolbtn" style="width:100%;margin:6px 0 12px"></select>
+ <label for="exportFormat">选择一种导出格式</label>
+ <select id="exportFormat" class="toolbtn" style="width:100%;margin:6px 0 12px">
+  <option value="html">网页 HTML</option><option value="doc">Word 文档（.doc）</option><option value="txt">纯文本（.txt）</option><option value="pdf">PDF（打开打印窗口后选择“另存为 PDF”）</option><option value="png">图片 PNG（长图）</option>
+ </select>
+ <div class="editor-actions"><button class="toolbtn primary" onclick="exportSelectedCategory()">导出所选分类</button></div>
+ <div class="editor-hint">每次只导出一个分类、一个格式。PDF 由浏览器打印保存；图片按长图导出，题目较多时可能较长。</div>
+</div>
+<div class="editor-panel" id="categoryPanel">
+ <h3>分类管理</h3>
+ <label for="categoryName">新分类名称（可自定义）</label>
+ <input id="categoryName" placeholder="例如：涉外民事诉讼管辖 / 法律适用">
+ <div class="editor-actions"><button class="toolbtn primary" onclick="createCategory()">＋ 新建分类</button></div>
+ <div class="editor-hint">新分类会自动出现在当前笔记本目录、添加题目和导入文档的分类选项中。已有分类名称也可以修改。</div>
+ <div class="editor-actions" style="margin-top:12px">
+ <button class="toolbtn" type="button" onclick="clearTestCategoryQuestions()" style="border-color:#e7b8b8;color:#b34b4b">一键清空所有自定义分类里的题目</button>
+</div>
+<div class="editor-hint">只清空自定义分类中的题目，保留分类名称；名词解释、简答题、案例分析、选择题和补充复习材料不受影响。</div>
+<div id="categoryManagerList"></div>
+</div>
+<div class="editor-panel show" id="pageThemePanel" style="display:none">
+ <h3>页面主题</h3><div class="editor-hint" style="margin:6px 0 14px">只控制整个网站外层：网站背景、侧边栏、顶部区域与整体氛围。不会改变任何一本题库内部的配色。</div>
+ <div class="theme-presets">
+  <button type="button" onclick="setPageTheme('paper')">纸感米白</button>
+  <button type="button" onclick="setPageTheme('sky')">清透晴空</button>
+  <button type="button" onclick="setPageTheme('night')">深色夜间</button>
+ </div>
+ <label>灵感配色 · 页面外观</label><div class="reference-palette-grid">
+  <button type="button" onclick="setReferencePalette('page','icefield')"><i style="--swatches:#28476B,#82A8D0,#A5D4DC,#D6B2A5,#F6F8F9"></i>失重冰原</button>
+  <button type="button" onclick="setReferencePalette('page','citrus')"><i style="--swatches:#80A9CA,#E5C18D,#E3DF91,#B1C9DF,#F5F7F7"></i>冬日柚光</button>
+  <button type="button" onclick="setReferencePalette('page','sakura')"><i style="--swatches:#86B3D2,#E1B8C2,#B8D4E5,#DCEAF1,#F8FAFC"></i>冰雪樱花</button>
+  <button type="button" onclick="setReferencePalette('page','porcelain')"><i style="--swatches:#F4F5F0,#E2EAEB,#C2DAE8,#6B86AA"></i>霜白瓷青</button>
+  <button type="button" onclick="setReferencePalette('page','bean')"><i style="--swatches:#F9F0F0,#EBD5D5,#D9B8B8,#C29595,#9E7373"></i>烟粉豆沙</button>
+  <button type="button" onclick="setReferencePalette('page','cake')"><i style="--swatches:#7F7B7F,#C7CED6,#F6EDDD,#DBD9D9"></i>豆粉年糕</button>
+ </div>
+ <div class="editor-hint">页面主题是全局设置；笔记本主题请在下方单独设置。选择配色不会改变任何题库内部主题。</div>
+</div>
+<div class="editor-panel" id="appearancePanel">
+ <h3>笔记本主题</h3><div class="editor-hint" style="margin:6px 0 14px">只控制当前打开的这一本题库内部：目录、题目卡片、答案区、题库中间背景和答题界面。每本题库单独保存。它不会修改页面主题；页面主题也不会修改这里。</div>
+ <div id="themePresets"><label>自带主题色调</label><div class="theme-presets">
+ <button type="button" class="preset-walden" onclick="applyPreset('walden')">◌ 瓦尔登湖</button>
+ <button type="button" class="preset-mint" onclick="applyPreset('mint')">✿ 薄荷曼波</button>
+ <button type="button" class="preset-retro" onclick="applyPreset('retro')">✦ 美式复古</button>
+ <button type="button" class="preset-pink" onclick="applyPreset('pink')">♡ 先帝最爱</button>
+ <button type="button" class="preset-guava" onclick="applyPreset('guava')">✳ 青提芭乐</button>
+ <button type="button" class="preset-island" onclick="applyPreset('island')">☼ 椰风海岛</button>
+ <button type="button" class="preset-sage" onclick="applyPreset('sage')">✧ 浮光跃金</button>
+ <button type="button" class="preset-grape" onclick="applyPreset('grape')">◈ 海盐葡萄</button>
+ <button type="button" class="preset-mono" onclick="applyPreset('mono')">◐ 黑白极简</button></div>
+ <label>灵感配色 · 当前题库</label><div class="reference-palette-grid">
+  <button type="button" onclick="setReferencePalette('notebook','icefield')"><i style="--swatches:#28476B,#82A8D0,#A5D4DC,#D6B2A5,#F6F8F9"></i>失重冰原</button>
+  <button type="button" onclick="setReferencePalette('notebook','citrus')"><i style="--swatches:#80A9CA,#E5C18D,#E3DF91,#B1C9DF,#F5F7F7"></i>冬日柚光</button>
+  <button type="button" onclick="setReferencePalette('notebook','sakura')"><i style="--swatches:#86B3D2,#E1B8C2,#B8D4E5,#DCEAF1,#F8FAFC"></i>冰雪樱花</button>
+  <button type="button" onclick="setReferencePalette('notebook','porcelain')"><i style="--swatches:#F4F5F0,#E2EAEB,#C2DAE8,#6B86AA"></i>霜白瓷青</button>
+  <button type="button" onclick="setReferencePalette('notebook','bean')"><i style="--swatches:#F9F0F0,#EBD5D5,#D9B8B8,#C29595,#9E7373"></i>烟粉豆沙</button>
+  <button type="button" onclick="setReferencePalette('notebook','cake')"><i style="--swatches:#7F7B7F,#C7CED6,#F6EDDD,#DBD9D9"></i>豆粉年糕</button>
+ </div></div>
+ <label for="paletteImage">从图片提取网页色调</label><input id="paletteImage" type="file" accept="image/*">
+ <div class="editor-hint">每套预设都有独立的背景、标题字色、卡片、按钮、边框与装饰；上传图片也可提取主色生成自定义配色。</div>
+ <label for="themeAccent">主题强调色</label><input id="themeAccent" type="color" value="#398fe0">
+ <label for="themeBg">页面底色</label><input id="themeBg" type="color" value="#f3f6fb">
+ <label for="paletteName">保存这套配色并命名</label>
+ <div class="palette-save-row"><input id="paletteName" type="text" maxlength="24" placeholder="例如：海边日落 / 我的专属蓝"><button type="button" class="toolbtn primary" onclick="saveNamedPalette()">保存配色</button></div>
+ <div id="savedPaletteList" class="saved-palette-list"></div>
+ <div class="editor-hint">保存后会出现在这里，之后可以一键套用或删除。配色保存在当前浏览器中。</div>
+ <label for="wallpaperFile">上传自己的壁纸图片</label><input id="wallpaperFile" type="file" accept="image/*">
+ <label for="wallpaperOpacity">壁纸透明度：<span id="opacityValue">18%</span></label><input id="wallpaperOpacity" type="range" min="0" max="100" value="18">
+ <div class="editor-actions"><button class="toolbtn primary" onclick="applyAppearance()">应用外观</button><button class="toolbtn" onclick="clearWallpaper()">移除壁纸</button><button class="toolbtn" onclick="resetAppearance()">恢复默认</button></div>
+ <div class="editor-hint">壁纸只保存在当前浏览器。建议使用尺寸适中、文件较小的图片；透明度越高，壁纸越明显。</div>
+</div>
+<div class="editor-panel" id="editorPanel">
+ <h3 id="editorHeading">添加题目与答案</h3>
+ <label for="newSection">所属题型</label>
+ <select id="newSection">
+  <option value="terms">名词解释</option><option value="short">简答题</option><option value="cases">案例分析</option><option value="choice">选择题</option>
+ </select>
+ <label for="newQuestion">题目</label>
+ <input id="newQuestion" placeholder="输入题目名称">
+ <label for="newAnswer">答案 / 解析</label>
+ <textarea id="newAnswer" placeholder="输入答案内容。支持直接输入文字，换行会保留。"></textarea>
+ <label class="continuous-edit-option"><input type="checkbox" id="continuousEdit"> 保存后自动编辑本分类的下一题</label>
+ <div class="editor-actions">
+  <button class="toolbtn primary" onclick="saveEditor()">保存</button>
+  <button class="toolbtn" onclick="closeEditor()">取消</button>
+ </div>
+ <div class="editor-hint">编辑和新增内容会保存在当前浏览器中。若清除浏览器数据，或换设备打开，未导出的修改可能不会同步；建议定期点击“导出当前版本”。</div>
+</div>
+
+<div class="editor-panel" id="importPanel">
+ <h3>导入复习资料</h3>
+ <p class="editor-hint">支持 TXT、Markdown、PDF、DOCX。导入后提取文字，再按题目/答案格式批量生成题卡。</p>
+ <label for="studyFile">选择文档</label><input id="studyFile" type="file" accept=".txt,.md,.pdf,.docx">
+ <label for="importText">提取 / 粘贴的内容</label>
+ <textarea id="importText" placeholder="题目：什么是准据法？&#10;答案：由冲突规范指引适用的实体法。&#10;&#10;题目：什么是反致？&#10;答案：……"></textarea>
+ <div class="editor-hint">不要求固定格式。支持标题、编号列表、问答笔记、连续段落、题目与解析混排等常见资料结构。识别后先进入预览整理窗口，你可以逐条修改题目、答案和分类，再确认导入。</div>
+ <div class="editor-actions"><button class="toolbtn primary" onclick="importAsQuestions()">智能识别并整理</button><button class="toolbtn" onclick="clearImportText()">清空</button></div>
+ <div class="editor-hint" id="importStatus">支持 TXT、Markdown、PDF、DOCX 文本提取；扫描版 PDF 需要先 OCR。识别结果不会直接入库，会先让你检查。</div>
+</div>
+
+<div id="flashcardView" class="flash-view" style="display:none">
+ <div class="flash-top"><span class="flash-kicker">FLASHCARD REVIEW</span><span id="flashCounter">0 / 0</span></div>
+ <div class="flashcard" id="flashcard" role="button" tabindex="0" onclick="flipFlashcard()">
+  <div class="flash-face flash-front"><span class="flash-category" id="flashType">名词解释</span><span class="flash-label">QUESTION</span><div id="flashQuestion">暂无题目</div><span class="flash-hint">点击卡片翻面查看答案</span></div>
+  <div class="flash-face flash-back"><span class="flash-category" id="flashTypeBack">名词解释</span><span class="flash-label">ANSWER</span><div id="flashAnswer">答案会显示在这里</div><span class="flash-hint">点击卡片返回题目</span></div>
+ </div>
+ <div id="flashDirectory" class="editor-panel" style="display:block;margin:12px 0 18px">
+ <h3>卡片目录</h3>
+ <div class="flash-controls" style="justify-content:flex-start">
+  <label for="flashCategoryFilter">按题型筛选</label>
+  <select id="flashCategoryFilter" class="toolbtn" onchange="filterFlashcardsByCategory(this.value)"><option value="all">全部题型</option></select>
+ </div>
+ <div id="flashDirectoryList" class="grid" style="margin-top:12px"></div>
+</div>
+<div class="flash-controls"><button class="toolbtn" onclick="previousFlashcard()">上一张</button><button class="toolbtn primary" onclick="flipFlashcard()">翻转卡片</button><button class="toolbtn" onclick="nextFlashcard()">下一张</button></div>
+ <div class="flash-controls"><button class="toolbtn" onclick="shuffleFlashcards()">随机顺序</button><button class="toolbtn" onclick="exitFlashcard()">返回题目列表</button></div>
+</div>
+
+</div>
+<section id="writingNotebookHome" class="writing-space" style="display:none">
+ <div class="writing-heading"><div><div class="writing-kicker">PERSONAL WRITING SPACE</div><h2>我的笔记</h2><p>独立于题库的自由记录空间。课程笔记、课堂摘录、灵感和复习总结都可以放在这里。</p></div><button class="toolbtn primary" onclick="createWritingNotebook()">＋ 新建题库</button></div>
+ <div id="writingNotebookGrid" class="writing-notebook-grid"></div>
+</section>
+<section id="writingEditorSpace" class="writing-space" style="display:none">
+ <div class="writing-editor-top"><button class="toolbtn" onclick="showFeaturePage('writing')">← 我的笔记</button><div><strong id="writingNotebookTitle">笔记本</strong><span id="writingSaveStatus">自动保存</span></div><button class="toolbtn primary" onclick="createWritingNote()">＋ 新建笔记</button></div>
+ <div class="writing-layout"><aside class="writing-note-list"><div class="writing-list-title">笔记列表</div><div id="writingNoteList"></div></aside>
+ <main class="writing-main"><div class="writing-toolbar"><input id="writingTitle" placeholder="给这篇笔记起个标题…" aria-label="笔记标题"><select id="paperStyle" aria-label="纸张样式"><option value="grid">方格纸</option><option value="ruled">横线纸</option><option value="dot">点阵纸</option><option value="blank">空白纸</option><option value="custom">自定义纸张</option></select><label>纸张色 <input id="paperColor" type="color" value="#fffdf8"></label><label>文字色 <input id="inkColor" type="color" value="#344054"></label><label>线条色 <input id="lineColor" type="color" value="#d9e2e8"></label><label>字号 <select id="writingFontSize"><option>14</option><option selected>16</option><option>18</option><option>20</option><option>22</option><option>24</option></select></label><button class="toolbtn" type="button" onclick="document.getElementById('writingImageFiles').click()">▧ 插入图片</button><input id="writingImageFiles" type="file" accept="image/*" multiple hidden><button class="toolbtn" onclick="downloadWritingNote()">导出本篇</button></div>
+ <div class="writing-custom-row" id="customPaperRow" style="display:none"><label>网格间距 <input id="gridSize" type="range" min="16" max="40" value="24"></label><label>线条粗细 <input id="lineWeight" type="range" min="1" max="3" value="1"></label></div>
+ <div id="writingContent" class="writing-paper grid-paper" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="在这里开始记录……支持文字、换行和插入图片，内容会自动保存。"></div><div class="writing-foot"><span>保存在当前浏览器 · 建议定期导出备份</span><button class="toolbtn danger" onclick="deleteWritingNote()">删除这篇笔记</button></div></main></div>
+</section>
+<div id="notebookSectionsTheme" class="notebook-theme-scope" data-theme="walden"><div id="notebookSectionHost"><section class="section" id="terms" data-notebook-id="notebook-intl">
+ <div class="sectionhead"><h2>一、名词解释</h2><span class="count">笔记标注5个 · 实际列出8项</span></div>
+ <div class="note">以下按截图逐项整理。截图标题写“5个”，但下面列了8个名词，暂按“8选5”准备；具体以老师最终要求为准。</div>
+
+ <details class="item"><summary><span class="qtag">名词 01</span>民事司法协助 <span class="arrow">⌄</span></summary><div class="answer">
+ <p><span class="key">答：</span>民事司法协助，是指一国法院或其他主管机关，根据另一国法院或主管机关的请求，代为实施送达司法文书、调查取证、承认与执行外国法院判决和仲裁裁决等司法行为，以实现跨国民事司法合作的制度。</p>
+ <p><b>关键词：</b>国家间请求、送达、取证、判决承认与执行。</p></div></details>
+
+ <details class="item"><summary><span class="qtag">名词 02</span>不方便管辖原则（不方便法院原则） <span class="arrow">⌄</span></summary><div class="answer">
+ <p><span class="key">答：</span>不方便法院原则，是指一国法院虽依法具有管辖权，但在案件与本国联系较弱、由本国法院审理明显不便，而外国法院审理更为适当和便利时，经法定条件审查，可以裁定不予受理或驳回起诉，由更适当的外国法院审理。</p>
+ <p><b>我国法提示：</b>《民事诉讼法》第282条规定了涉外民事诉讼中的不方便法院规则。它不是法院任意拒绝管辖，必须满足法定条件。</p></div></details>
+
+ <details class="item"><summary><span class="qtag">名词 03</span>识别（定性） <span class="arrow">⌄</span></summary><div class="answer">
+ <p><span class="key">答：</span>识别，又称定性，是指法院在处理涉外民事案件时，依据一定的法律观念和法律标准，对有关事实或问题的法律性质进行分类，并据此确定应援引哪一冲突规范的过程。</p>
+ <p><b>我国规则：</b>《涉外民事关系法律适用法》第8条规定，涉外民事关系的定性，适用法院地法律。</p>
+ <p><b>记忆：</b>先判断法律关系属于什么性质，再找对应冲突规范。</p></div></details>
+
+ <details class="item"><summary><span class="qtag">名词 04</span>反致与转致 <span class="arrow">⌄</span></summary><div class="answer">
+ <p><b>反致：</b>法院地冲突规范指引适用外国法，而该外国冲突规范认为应适用法院地法，法院因此适用本国实体法的情形。</p>
+ <p><b>转致：</b>法院地冲突规范指引适用外国法，该外国冲突规范又指向第三国法律，最终适用第三国实体法的情形。</p>
+ <p><b>我国规则：</b>《涉外民事关系法律适用法》第9条规定，涉外民事关系适用的外国法律，不包括该国的法律适用法。通常据此排除反致、转致。</p></div></details>
+
+ <details class="item"><summary><span class="qtag">名词 05</span>外国法的查明 <span class="arrow">⌄</span></summary><div class="answer">
+ <p><span class="key">答：</span>外国法的查明，是指法院在依据冲突规范确定应适用外国法后，查明该外国法的具体内容，并将其作为裁判依据的活动。</p>
+ <p><b>我国规则：</b>《涉外民事关系法律适用法》第10条：外国法律由人民法院、仲裁机构或者行政机关查明；当事人选择适用外国法律的，应当提供该国法律。不能查明外国法律或者该国法律没有规定的，适用中华人民共和国法律。</p></div></details>
+
+ <details class="item"><summary><span class="qtag">名词 06</span>冲突规范与准据法 <span class="arrow">⌄</span></summary><div class="answer">
+ <p><b>冲突规范：</b>指明某种涉外民事关系应适用何种法律的规范。它通常由范围、系属构成，系属中包含连结点及法律选择指引。</p>
+ <p><b>准据法：</b>经冲突规范指引而被用来具体确定当事人权利义务的实体法。</p>
+ <p><b>区别：</b>冲突规范解决“适用哪国法律”；准据法是最终被选出来、用来处理实体争议的法律。</p></div></details>
+
+ <details class="item"><summary><span class="qtag">名词 07</span>法律规避 <span class="arrow">⌄</span></summary><div class="answer">
+ <p><span class="key">答：</span>法律规避，是指涉外民事关系当事人故意制造或改变某种连结点，以避开本应适用的某一国家法律，从而使对自己有利的另一国家法律得以适用的行为。</p>
+ <p><b>构成要件记忆：</b>主观故意；改变或制造连结点；规避本应适用的法律；达到逃避该法律适用的效果。不同教材对要件拆分可能略有差异，答题时以课堂口径为准。</p></div></details>
+
+ <details class="item"><summary><span class="qtag">名词 08</span>公共秩序保留 <span class="arrow">⌄</span></summary><div class="answer">
+ <p><span class="key">答：</span>公共秩序保留，是指依冲突规范本应适用外国法，但该外国法的适用结果违反法院地国家的社会公共利益时，法院排除该外国法的适用，转而适用法院地法的制度。</p>
+ <p><b>我国规则：</b>《涉外民事关系法律适用法》第5条规定，外国法律的适用将损害中华人民共和国社会公共利益的，适用中华人民共和国法律。</p></div></details>
+
+ <details class="item"><summary><span class="qtag">名词 09</span>特征性履行原则 <span class="arrow">⌄</span></summary><div class="answer">
+ <p><span class="key">答：</span>特征性履行原则，是指在合同法律适用中，以能够体现合同本质特征的一方当事人的履行作为识别合同特征的依据，并通常以该方当事人的惯常居所地法或营业所所在地法作为确定合同准据法的重要依据。</p>
+ <p><b>注意：</b>截图手写内容看起来是“特征履行原则”，规范表述通常为“特征性履行”。它常用于合同准据法的确定，不能不加区分地套用于所有合同。</p></div></details>
+</section>
+
+<section class="section" id="short" data-notebook-id="notebook-intl">
+ <div class="sectionhead"><h2>二、简答题考点</h2><span class="count">截图标注3个 · 实际列出5项</span></div>
+ <div class="note">截图中的“简答题考点（3个）”下面实际写了5项。以下5项都保留，不擅自删减。</div>
+
+ <details class="item"><summary><span class="qtag">简答 01</span>冲突规范的分类：单边与双边、重叠与选择 <span class="arrow">⌄</span></summary><div class="answer">
+ <p><b>一、按冲突规范指定准据法的方式：</b></p>
+ <ol><li><b>单边冲突规范：</b>直接规定某种涉外民事关系适用内国法，或在特定条件下适用外国法。</li><li><b>双边冲突规范：</b>通过一个抽象的连结点，指明某类涉外民事关系适用与之有联系的国家或地区的法律，既可能指向内国法，也可能指向外国法。</li></ol>
+ <p><b>二、按系属中连结点的选择方式：</b></p>
+ <ol><li><b>重叠适用的冲突规范：</b>规定两个或两个以上连结点所指向的法律必须同时适用。</li><li><b>选择适用的冲突规范：</b>规定两个或两个以上连结点所指向的法律中选择其一适用。可进一步分为有条件选择适用和无条件选择适用。</li></ol>
+ <div class="exam"><b>答题提醒：</b>分类标准要写清楚，不要把“单边/双边”和“重叠/选择”混成同一组分类。</div></div></details>
+
+ <details class="item"><summary><span class="qtag">简答 02</span>外国法的查明：途径、审查认定因素 <span class="arrow">⌄</span></summary><div class="answer">
+ <p><b>一、查明途径：</b>根据《涉外民事关系法律适用法》第10条，外国法律由人民法院、仲裁机构或者行政机关查明；当事人选择适用外国法律的，应当提供该国法律。</p>
+ <p>实践中可通过中外法律专家、法律查明服务机构、司法协助渠道、官方法律数据库、外国立法及司法资料等途径查明。答题时应以课程讲授的具体途径分类为准。</p>
+ <p><b>二、审查认定：</b>重点审查外国法来源是否可靠、文本是否真实完整、是否现行有效、是否适用于本案事实，以及翻译和解释是否准确；必要时结合专家意见、官方资料及相关司法解释进行判断。</p>
+ <p><b>三、不能查明的后果：</b>不能查明外国法律或者该国法律没有规定的，适用中华人民共和国法律。</p>
+ <div class="warn">截图只写了“途径、审查认定（因素）”，没有列出老师课堂采用的具体因素清单。上面是便于作答的通用整理，若老师给过固定因素，以课堂笔记为准。</div></div></details>
+
+ <details class="item"><summary><span class="qtag">简答 03</span>法律规避的构成要件 <span class="arrow">⌄</span></summary><div class="answer">
+ <ol><li><b>主观上具有故意：</b>当事人有意规避某一法律的适用。</li><li><b>客观上实施规避行为：</b>通过改变国籍、住所、物之所在地等连结点，或制造新的连结点，改变原有法律适用指向。</li><li><b>规避对象具有特定性：</b>所规避的是依原有冲突规范本应适用的法律，通常是当事人不愿接受的强制性或禁止性规定。</li><li><b>产生规避结果：</b>通过改变连结点，使对自己有利的另一法律得以适用，达到逃避原法律适用的目的。</li></ol>
+ <div class="exam">记忆顺序：故意 → 行为 → 对象 → 结果。不同教材可能把“主观、行为、对象、结果”作不同拆分。</div></div></details>
+
+ <details class="item"><summary><span class="qtag">简答 04</span>《民事诉讼法》第300条：不予承认和执行外国法院判决、裁定的情形 <span class="arrow">⌄</span></summary><div class="answer">
+ <p>人民法院审查后，存在法定情形的，不予承认和执行外国法院发生法律效力的判决、裁定。答题可按以下五类组织：</p>
+ <ol><li>外国法院对案件无管辖权；</li><li>被申请人未得到合法传唤，或者虽经合法传唤但未获合理陈述、辩论机会，或无诉讼行为能力人未得到适当代理；</li><li>判决、裁定是通过欺诈方式取得的；</li><li>人民法院已经对同一纠纷作出判决、裁定，或者已经承认第三国法院就同一纠纷作出的判决、裁定；</li><li>违反中华人民共和国法律的基本原则或者损害国家主权、安全、社会公共利益。</li></ol>
+ <div class="warn">你笔记里的“一保护、二反、三安全”属于课堂记忆提示。建议考试时写出法条所列具体情形，不要只写口诀。第300条条文表述以考试指定版本为准。</div></div></details>
+
+ <details class="item"><summary><span class="qtag">简答 05</span>“一保护、二反、三安全”记忆点 <span class="arrow">⌄</span></summary><div class="answer">
+ <p>截图仅记录了这句口诀，没有写出每个字对应的完整展开。结合它与第300条并列的位置，可能是老师用来记忆外国法院判决不予承认、执行的理由。</p>
+ <p><b>复习建议：</b>以简答04列出的法定情形为主体准备；不要在没有课堂原始解释的情况下，擅自把口诀拆成固定法律术语。</p>
+ <div class="warn">这一项的口诀具体含义目前无法仅凭截图完全确认。</div></div></details>
+</section>
+
+<section class="section" id="cases" data-notebook-id="notebook-intl">
+ <div class="sectionhead"><h2>三、案例分析</h2><span class="count">物权2 · 婚姻3</span></div>
+ <div class="note">截图提示：物权关注“哪一个国家的法、诉讼”；婚姻关注“冲突规范、国际民事诉讼”。下面按这两个方向整理答题步骤。</div>
+ <details class="item"><summary><span class="qtag">案例方向 A</span>物权：判断适用哪一个国家的法律 <span class="arrow">⌄</span></summary><div class="answer">
+ <p><b>核心规则：</b>先识别物权客体及争议性质，再寻找相应冲突规范。</p>
+ <ul><li><b>不动产物权：</b>通常适用不动产所在地法律。</li><li><b>动产物权：</b>依具体法律关系和相关冲突规范确定；《涉外民事关系法律适用法》第37条规定，当事人可以协议选择动产物权适用的法律；没有选择的，适用法律事实发生时动产所在地法律。</li><li><b>运输中动产物权：</b>注意法律对运输中动产物权的特别规定。</li></ul>
+ <p><b>案例作答四步：</b>①指出涉外因素；②定性为物权关系；③指出对应冲突规范及连结点；④结合所在地、当事人选择等事实得出准据法。</p>
+ <div class="warn">若题目涉及不动产，优先检查不动产所在地法；不要把动产、不动产规则混用。</div></div></details>
+
+ <details class="item"><summary><span class="qtag">案例方向 B</span>物权相关诉讼：国际民事诉讼问题 <span class="arrow">⌄</span></summary><div class="answer">
+ <p>若案例问的是“哪个法院有管辖权、在哪里起诉”，要与“实体争议适用哪国法”分开分析。</p>
+ <ol><li>判断是否属于涉外民事案件；</li><li>查看我国法院是否有管辖连接点，如被告住所地、合同履行地、侵权行为地、标的物所在地等；</li><li>审查是否存在书面协议管辖、应诉管辖或我国专属管辖；</li><li>如存在外国法院同时受理，进一步分析平行诉讼及相关规则。</li></ol>
+ <p><b>关键区分：</b>管辖权解决“哪个国家/法院审理”；准据法解决“审理时适用哪国实体法”。</p></div></details>
+
+ <details class="item"><summary><span class="qtag">案例方向 C</span>婚姻：涉外婚姻关系的冲突规范 <span class="arrow">⌄</span></summary><div class="answer">
+ <p><b>先判断争议类型：</b>结婚条件、结婚手续、夫妻人身关系、夫妻财产关系、离婚等，适用的冲突规范并不相同。</p>
+ <ul><li><b>结婚条件：</b>《涉外民事关系法律适用法》第21条，适用当事人共同经常居所地法律；没有共同经常居所地的，适用共同国籍国法律；没有共同国籍的，在一方当事人经常居所地或者国籍国缔结婚姻的，适用婚姻缔结地法律。</li><li><b>结婚手续：</b>第22条，符合婚姻缔结地法律、一方当事人经常居所地法律或者国籍国法律的，均为有效。</li><li><b>协议离婚：</b>第26条，适用协议选择的法律；没有选择的，适用共同经常居所地法律；没有共同经常居所地的，适用共同国籍国法律；没有共同国籍的，适用办理离婚手续机构所在地法律。</li><li><b>诉讼离婚：</b>第27条，适用法院地法律。</li></ul>
+ <div class="warn">截图只写“婚姻：冲突规范、国际民事诉讼”，没有指定具体婚姻类型。复习时优先掌握老师讲过的具体条文和题型。</div></div></details>
+
+ <details class="item"><summary><span class="qtag">案例方向 D</span>婚姻涉外诉讼：管辖与法律适用分开答 <span class="arrow">⌄</span></summary><div class="answer">
+ <p><b>第一层：国际民事诉讼管辖。</b>判断我国法院是否有管辖权，审查被告住所地、当事人住所地、协议管辖、专属管辖等规则；婚姻身份关系案件还要注意身份关系诉讼的特别管辖规定。</p>
+ <p><b>第二层：实体法律适用。</b>确定结婚条件、结婚手续、夫妻关系或离婚对应的冲突规范，再依连结点确定准据法。</p>
+ <p><b>答题句式：</b>“本案属于涉外婚姻（具体关系类型）争议，首先应依据民事诉讼法判断我国法院是否具有管辖权；在确定管辖后，再依据涉外民事关系法律适用法相应条款确定实体准据法。”</p></div></details>
+</section>
+
+<section class="section" id="choice" data-notebook-id="notebook-intl">
+ <div class="sectionhead"><h2>四、选择题考点</h2><span class="count">按截图原样保留</span></div>
+ <details class="item"><summary><span class="qtag">选择 01</span>国际民商事条约的运用 <span class="arrow">⌄</span></summary><div class="answer">
+ <p>复习条约在我国涉外民商事案件中的适用关系，重点关注：</p>
+ <ul><li>我国缔结或参加的国际条约与国内法的适用关系；</li><li>条约是否对我国生效，是否适用于本案主体、事项和时间范围；</li><li>条约是否允许缔约国作出保留；</li><li>条约规定与我国法律规定不同时，依相关法律规定及条约适用规则处理；</li><li>国际惯例的补充适用条件。</li></ul>
+ <p><b>做题提醒：</b>不要看到涉外因素就直接认定适用国际条约，先判断条约的适用范围和生效条件。</p></div></details>
+
+ <details class="item"><summary><span class="qtag">选择 02</span>冲突规范：第6章、第13章 <span class="arrow">⌄</span></summary><div class="answer">
+ <p>截图明确标注“冲突规范（第6章、第13章）”。建议重点回看教材对应章节的概念、结构、分类、连结点、准据法确定及相关制度。</p>
+ <p><b>核心易混点：</b>单边/双边；重叠/选择；范围/系属；连结点/准据法；识别/反致；法律规避/公共秩序保留。</p>
+ <div class="warn">不同教材章节编排可能不同。这里按你截图的章节编号保留，不擅自推定教材名称或章节标题。</div></div></details>
+</section>
+
+<section class="section" id="extra" data-notebook-id="notebook-intl">
+ <div class="sectionhead"><h2>补充复习材料</h2><span class="count">独立参考内容 · 非题库分类</span></div>
+ <div class="note">以下不是截图中的明确考点，而是根据此前你提供的线索（另一个班可能有额外简答题、老师提过涉外民事诉讼、你记得讲过专属管辖等）作出的推测。概率仅表示复习优先级，不是统计概率或老师确认。</div>
+
+ <details class="item" open><summary><span class="rank">优先级 1</span>涉外民事诉讼管辖权（《民事诉讼法》相关规定） <span class="arrow">⌄</span></summary><div class="answer">
+ <p><b>为什么排第一：</b>此前你明确记得老师讲过“专属管辖”，而截图案例部分又出现“国际民事诉讼”。这两条线索都指向涉外民事诉讼管辖。</p>
+ <p><b>建议掌握：</b></p>
+ <ul><li>涉外民事案件的一般管辖连接点；</li><li>书面协议选择我国法院管辖；</li><li>应诉管辖；</li><li>我国专属管辖的范围；</li><li>平行诉讼及相关处理；</li><li>不方便法院原则。</li></ul>
+ <p><b>专属管辖重点：</b>涉及我国境内法人或组织设立、解散、清算、决议效力的纠纷；与我国境内审查授予的知识产权有效性有关的纠纷；在我国境内履行的中外合资经营企业合同、中外合作经营企业合同、中外合作勘探开发自然资源合同纠纷。</p>
+ <p><b>不方便法院规则：</b>审查被告提出管辖异议、争议与我国联系、是否有协议管辖、是否属于我国专属管辖、是否涉及我国主权安全或社会公共利益，以及外国法院审理是否更方便等法定条件。</p>
+ <div class="exam">可准备题目：简述我国涉外民事诉讼的管辖制度；简述我国专属管辖的范围；简述不方便法院原则。</div></div></details>
+
+ <details class="item"><summary><span class="rank">优先级 2</span>涉外民事关系法律适用的基本原则及规则 <span class="arrow">⌄</span></summary><div class="answer">
+ <p><b>为什么排第二：</b>此前室友给你的模糊线索是“像范围也像内容，答案里面有原则”。这与法律适用法总则及原则性简答题有一定吻合，但线索不够具体。</p>
+ <p><b>核心四项：</b></p>
+ <ol><li><b>最密切联系原则：</b>法律适用法和其他法律没有规定时，适用与该涉外民事关系有最密切联系的法律（第2条的补充规则）。</li><li><b>意思自治原则：</b>法律允许当事人选择的，可以明示选择涉外民事关系适用的法律（第3条）。</li><li><b>强制性规定直接适用：</b>我国法律对涉外民事关系有强制性规定的，直接适用（第4条）。</li><li><b>公共秩序保留：</b>外国法的适用将损害我国社会公共利益的，适用我国法律（第5条）。</li></ol>
+ <p><b>补充规则：</b>第6条涉外民事关系涉及不同区域法律时的法律选择；第7条诉讼时效；第8条定性适用法院地法；第9条外国法不包括该国法律适用法；第10条外国法查明。</p>
+ <div class="warn">不要把第2—10条所有内容都机械称为“基本原则”。四项核心原则是便于答题的归纳框架，具体以老师教材表述为准。</div>
+ <div class="exam">可准备题目：简述我国涉外民事关系法律适用的基本原则；简述我国涉外民事关系法律适用的一般规则。</div></div></details>
+
+ <details class="item"><summary><span class="rank">优先级 3</span>外国法院判决、裁定的承认与执行（第298—303条） <span class="arrow">⌄</span></summary><div class="answer">
+ <p><b>为什么排第三：</b>截图已明确列出第300条不予承认和执行的情形，因此这一部分很可能还会延伸到申请程序、审查标准或承认执行的其他规定。</p>
+ <p><b>复习方向：</b>申请与管辖法院、审查标准、不予承认和执行的情形、与我国法院裁判或第三国裁判的关系、裁定及救济程序。</p>
+ <p><b>注意：</b>第300条已在简答考点中出现，补充部分主要是把相关条文串起来，不代表另有一道题必然考整章。</p></div></details>
+
+ <details class="item"><summary><span class="rank">优先级 4</span>国际民事司法协助：送达、取证等 <span class="arrow">⌄</span></summary><div class="answer">
+ <p><b>为什么排第四：</b>截图把“民事司法协助”列为名词解释，案例又涉及国际民事诉讼，因此可能延伸考查司法协助的具体内容。</p>
+ <p><b>建议掌握：</b>域外送达、域外调查取证、司法协助请求的提出与执行、国际条约依据及相关限制。若课程只要求名词解释，优先掌握定义和主要内容即可。</p></div></details>
+
+ <details class="item"><summary><span class="rank">优先级 5</span>涉外合同的法律适用与特征性履行原则 <span class="arrow">⌄</span></summary><div class="answer">
+ <p><b>为什么排第五：</b>截图出现“特征性履行原则”名词解释，又在选择题中提示国际民商事条约与冲突规范，合同法律适用可能作为关联内容出现。</p>
+ <p><b>建议掌握：</b>当事人意思自治、最密切联系、特征性履行的基本思路，以及法律对特定合同的特别规定。不要将特征性履行原则理解为所有合同一律适用的独立硬性规则。</p></div></details>
+
+ <div class="warn"><b>复习顺序建议：</b>先完成截图明确列出的名词解释、简答题、案例和选择题；再优先补涉外民事诉讼管辖；最后复习法律适用总则及其他延伸内容。新增猜测不要挤占原考点时间。</div>
+</section>
+<footer>整理依据：你最新上传的考点截图＋此前对话中提供的补充线索。猜测部分已与明确考点分开。</footer>
+</div>
+</div>
+<button class="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑</button>
+
+
+
+<script>
+(function(){
+ const sectionNames={terms:"名词解释",short:"简答题",cases:"案例分析",choice:"选择题"};
+ let editMode=false, editing=null, customCounter=0;
+ const panel=document.getElementById('editorPanel');
+ const qInput=document.getElementById('newQuestion');
+ const aInput=document.getElementById('newAnswer');
+ const sectionInput=document.getElementById('newSection');
+ const categoryPanel=document.getElementById('categoryPanel');
+ const appearancePanel=document.getElementById('appearancePanel');
+ function refreshCategoryOptions(){
+   [sectionInput].forEach(sel=>{
+     if(!sel)return; const current=sel.value; sel.innerHTML='';
+     Object.entries(sectionNames).filter(([id])=>document.getElementById(id)?.dataset.notebookId===currentNotebookId).forEach(([id,name])=>{const o=document.createElement('option');o.value=id;o.textContent=name;sel.appendChild(o)});
+     if(sectionNames[current])sel.value=current;
+   });
+ }
+ function addCategorySection(id,name){
+   if(document.getElementById(id))return;
+   const sec=document.createElement('section');sec.className='section';sec.id=id;
+   sec.innerHTML='<div class="sectionhead"><h2></h2><span class="count">自定义分类</span></div>';
+   sec.querySelector('h2').textContent=name;
+   sec.dataset.notebookId=currentNotebookId;document.getElementById('notebookSectionHost').appendChild(sec);
+ }
+ window.toggleCategoryPanel=function(){categoryPanel.classList.toggle('show');renderCategoryManager();categoryPanel.scrollIntoView({behavior:'smooth',block:'center'})};
+ window.createCategory=function(){
+   const input=document.getElementById('categoryName'),name=input.value.trim();if(!name){alert('请先填写分类名称');return}
+   const id='customCategory-'+currentNotebookId+'-'+Date.now();
+   sectionNames[id]=name;addCategorySection(id,name);refreshCategoryOptions();saveCustomState();input.value='';renderCategoryManager();
+ };
+
+ window.clearTestCategoryQuestions=function(){
+   const standardIds=new Set(['terms','short','cases','choice','extra']);
+   const sections=Array.from(document.querySelectorAll('section.section')).filter(sec=>{
+     const id=sec.id||'';
+     const tail=id.split('__').pop();
+     return !standardIds.has(id) && !standardIds.has(tail);
+   });
+   const count=sections.reduce((n,sec)=>n+sec.querySelectorAll('details.item').length,0);
+   if(!count){alert('自定义分类里没有需要清理的题目。');return}
+   if(!confirm('确定清空所有自定义分类中的 '+count+' 道题目吗？分类名称会保留，其他标准题型和补充材料不受影响。'))return;
+   sections.forEach(sec=>sec.querySelectorAll('details.item').forEach(item=>item.remove()));
+   try{
+     const raw=localStorage.getItem('intlPrivateLawEditorState');
+     if(raw){
+       const state=JSON.parse(raw);
+       if(Array.isArray(state.items)){
+         state.items=state.items.filter(item=>{
+           const id=String(item.section||'');
+           const tail=id.split('__').pop();
+           return standardIds.has(id)||standardIds.has(tail);
+         });
+         localStorage.setItem('intlPrivateLawEditorState',JSON.stringify(state));
+       }
+     }
+     // Remove stale mistake/favorite references to imported custom questions.
+     const c=JSON.parse(localStorage.getItem('studyCollections')||'{"mistakes":[],"favorites":[]}');
+     ['mistakes','favorites'].forEach(k=>{
+       if(Array.isArray(c[k])) c[k]=c[k].filter(x=>!String(x.key||x.itemKey||'').startsWith('custom-'));
+     });
+     localStorage.setItem('studyCollections',JSON.stringify(c));
+   }catch(e){console.warn('本地数据同步失败，但当前页面题目已清空',e)}
+   saveCustomState();
+   renderNotebookHome();
+   renderCategoryManager();
+   refreshCollectionButtons();
+   updateCollectionCounts();
+   alert('已清空 '+count+' 道自定义分类题目，分类名称已保留。');
+ };
+ function renderCategoryManager(){
+   const box=document.getElementById('categoryManagerList');if(!box)return;box.innerHTML='';
+   Object.entries(sectionNames).forEach(([id,name])=>{
+     if(document.getElementById(id)?.dataset.notebookId!==currentNotebookId)return;
+     if(['terms','short','cases','choice'].includes(id))return;
+     const row=document.createElement('div');row.className='category-rename';
+     const input=document.createElement('input');input.value=name;
+     const btn=document.createElement('button');btn.textContent='修改名称';
+     btn.onclick=()=>{const v=input.value.trim();if(!v)return;sectionNames[id]=v;const sec=document.getElementById(id);if(sec){sec.querySelector('h2').textContent=v;sec.querySelector('.count').textContent='自定义分类';}const nav=Array.from(document.querySelectorAll('.navcard')).find(a=>a.getAttribute('href')==='#'+id);if(nav)nav.querySelector('.navtitle').textContent=v;refreshCategoryOptions();saveCustomState();renderCategoryManager()};
+     const del=document.createElement('button');del.textContent='删除分类';del.style.cssText='border-color:#efcaca;background:#fff5f5;color:#bd5555';
+     del.onclick=()=>{if(!confirm('确定删除“'+name+'”这个分类吗？该分类下的题目也会一并删除，此操作无法自动恢复。'))return;const sec=document.getElementById(id);if(sec)sec.remove();const nav=Array.from(document.querySelectorAll('.navcard')).find(a=>a.getAttribute('href')==='#'+id);if(nav)nav.remove();delete sectionNames[id];refreshCategoryOptions();saveCustomState();renderCategoryManager()};
+     row.append(input,btn,del);box.appendChild(row);
+   });
+ }
+ window.toggleAppearancePanel=function(){if(!document.body.classList.contains('inside-notebook')){alert('笔记本配色只在进入具体题库后设置。页面主题请使用上方“页面主题”。');return}appearancePanel.classList.toggle('show');renderSavedPalettes();appearancePanel.scrollIntoView({behavior:'smooth',block:'center'})};
+ let pendingWallpaper=null;
+ document.getElementById('wallpaperFile').addEventListener('change',function(){
+   const file=this.files?.[0];if(!file)return;
+   if(file.size>4*1024*1024){alert('图片建议不超过4MB，请压缩后再上传。');this.value='';return}
+   const reader=new FileReader();reader.onload=()=>{pendingWallpaper=reader.result;applyAppearance()};reader.readAsDataURL(file);
+ });
+ document.getElementById('wallpaperOpacity').addEventListener('input',e=>document.getElementById('opacityValue').textContent=e.target.value+'%');
+ function setAppearance(data){
+   // 笔记本配色只写入笔记本内部容器；绝不写入 body 的页面主题变量。
+   if(!document.body.classList.contains('inside-notebook'))return;
+   const scopes=[...document.querySelectorAll('.notebook-theme-scope')];
+   const legacy={blue:'walden',cream:'sage'};const theme=legacy[data.theme]||data.theme||'walden';
+   scopes.forEach(root=>{
+    root.dataset.theme=theme;
+    ['--accent','--bg','--ink','--muted','--soft','--line','--gold','--hero-a','--hero-b','--hero-c','--hero-ink','--hero-muted','--nav-bg','--card-shadow','--ornament','--tag-bg','--tag-ink','--surface-alt','--highlight','--wallpaper','--wallpaper-opacity'].forEach(k=>root.style.removeProperty(k));
+    if(data.accent)root.style.setProperty('--accent',data.accent);
+    if(data.bg)root.style.setProperty('--bg',data.bg);
+    if(data.palette){const p=data.palette;['accent','bg','ink','muted','soft','line','gold','hero-a','hero-b','hero-c','hero-ink','hero-muted','nav-bg','card-shadow','ornament','tag-bg','tag-ink','surface-alt','highlight'].forEach(k=>{const key=k.replace(/-([a-z])/g,(_,c)=>c.toUpperCase());if(p[key])root.style.setProperty('--'+k,p[key]);});}
+    if(data.wallpaper)root.style.setProperty('--wallpaper',`url("${data.wallpaper}")`);else root.style.setProperty('--wallpaper','none');
+    root.style.setProperty('--wallpaper-opacity',String((data.opacity||0)/100));
+   });
+   const canvasBg=(data.palette&&data.palette.bg)||data.bg||'#F8F4E9';
+   document.body.style.setProperty('--notebook-canvas-bg',canvasBg);
+   document.querySelectorAll('#themePresets .theme-presets button').forEach(b=>b.classList.toggle('selected',b.classList.contains('preset-'+theme)));
+ }
+
+ const referencePalettes={
+  icefield:{name:'失重冰原',accent:'#28476B',bg:'#F6F8F9',ink:'#28476B',muted:'#7896B2',soft:'#DCEAF1',line:'#B8D1E0',gold:'#D6B2A5',heroA:'#82A8D0',heroB:'#A5D4DC',heroC:'#F6F8F9',heroInk:'#28476B',heroMuted:'#6689A9',navBg:'#EEF4F7',cardShadow:'rgba(40,71,107,.10)',ornament:'#A5D4DC',tagBg:'#DCEAF1',tagInk:'#28476B',surfaceAlt:'#EDF4F7',highlight:'#D6B2A5'},
+  citrus:{name:'冬日柚光',accent:'#80A9CA',bg:'#F5F7F7',ink:'#557895',muted:'#8CA5B8',soft:'#E3DF91',line:'#D5DFE4',gold:'#E5C18D',heroA:'#80A9CA',heroB:'#E3DF91',heroC:'#F5F7F7',heroInk:'#557895',heroMuted:'#819BAD',navBg:'#F2F5F4',cardShadow:'rgba(85,120,149,.10)',ornament:'#E5C18D',tagBg:'#E3DF91',tagInk:'#557895',surfaceAlt:'#F8F5E7',highlight:'#E5C18D'},
+  sakura:{name:'冰雪樱花',accent:'#86B3D2',bg:'#F8FAFC',ink:'#526F89',muted:'#91A7B8',soft:'#E1B8C2',line:'#DCEAF1',gold:'#D9B5A5',heroA:'#86B3D2',heroB:'#E1B8C2',heroC:'#F8FAFC',heroInk:'#526F89',heroMuted:'#839EB4',navBg:'#F3F8FA',cardShadow:'rgba(91,139,172,.10)',ornament:'#B8D4E5',tagBg:'#E1B8C2',tagInk:'#526F89',surfaceAlt:'#F0F6F9',highlight:'#B8D4E5'},
+  porcelain:{name:'霜白瓷青',accent:'#6B86AA',bg:'#F4F5F0',ink:'#52647C',muted:'#8B9BAA',soft:'#E2EAEB',line:'#C2DAE8',gold:'#B6C5D1',heroA:'#E2EAEB',heroB:'#C2DAE8',heroC:'#F4F5F0',heroInk:'#52647C',heroMuted:'#8195A8',navBg:'#EEF2F2',cardShadow:'rgba(75,105,139,.09)',ornament:'#6B86AA',tagBg:'#C2DAE8',tagInk:'#52647C',surfaceAlt:'#EDF2F2',highlight:'#D4E5ED'},
+  bean:{name:'烟粉豆沙',accent:'#C29595',bg:'#FFF9F8',ink:'#805F63',muted:'#A78A8C',soft:'#EBD5D5',line:'#E5CACA',gold:'#B98A89',heroA:'#F9F0F0',heroB:'#EBD5D5',heroC:'#FFF9F8',heroInk:'#805F63',heroMuted:'#A17D81',navBg:'#FBF3F1',cardShadow:'rgba(145,94,99,.09)',ornament:'#D9B8B8',tagBg:'#EBD5D5',tagInk:'#805F63',surfaceAlt:'#F8EEEE',highlight:'#D9B8B8'},
+  cake:{name:'豆粉年糕',accent:'#7F7B7F',bg:'#FFFDF8',ink:'#625F64',muted:'#969197',soft:'#C7CED6',line:'#DBD9D9',gold:'#C5BBA8',heroA:'#C7CED6',heroB:'#F6EDDD',heroC:'#FFFDF8',heroInk:'#625F64',heroMuted:'#8D8990',navBg:'#F5F4F1',cardShadow:'rgba(90,88,95,.08)',ornament:'#DBD9D9',tagBg:'#C7CED6',tagInk:'#625F64',surfaceAlt:'#F4F2EF',highlight:'#F6EDDD'}
+ };
+ window.setReferencePalette=function(target,name){
+  const p=referencePalettes[name];if(!p)return;
+  if(target==='page'){
+   const body=document.body;body.dataset.pageTheme='palette';
+   const vars={ '--page-bg':p.bg,'--page-soft':p.soft,'--page-ink':p.ink,'--page-accent':p.accent,'--page-muted':p.muted,'--page-line':p.line,'--page-card':'#fffdfb','--page-hero-a':p.heroA,'--page-hero-b':p.heroB,'--page-hero-c':p.heroC,'--page-ornament':p.ornament,'--page-shadow':p.cardShadow };
+   Object.entries(vars).forEach(([k,v])=>body.style.setProperty(k,v));
+   localStorage.setItem('studyPagePalette',name);localStorage.setItem('studyPageTheme','palette');
+  }else{
+   if(!document.body.classList.contains('inside-notebook')){alert('请先打开一本题库，再设置它自己的笔记本配色。');return}
+   const data={theme:'custom',accent:p.accent,bg:p.bg,opacity:0,wallpaper:'',palette:p};
+   saveCurrentNotebookAppearance(data);setAppearance(data);
+  }
+ };
+
+ window.setPageTheme=function(name){
+   document.body.dataset.pageTheme=name;
+   ['--page-bg','--page-soft','--page-ink','--page-accent'].forEach(k=>document.body.style.removeProperty(k));
+   localStorage.setItem('studyPageTheme',name);localStorage.removeItem('studyPagePalette');
+ };
+ function restorePageTheme(){const t=localStorage.getItem('studyPageTheme')||'paper';const pal=localStorage.getItem('studyPagePalette');if(t==='palette'&&pal&&referencePalettes[pal])setReferencePalette('page',pal);else document.body.dataset.pageTheme=t}
+ window.togglePageThemePanel=function(){const p=document.getElementById('pageThemePanel');p.style.display=p.style.display==='block'?'none':'block';p.scrollIntoView({behavior:'smooth',block:'center'})};
+ function saveCurrentNotebookAppearance(data){
+   if(!currentNotebookId)return;
+   try{const map=JSON.parse(localStorage.getItem('studyNotebookAppearances')||'{}');map[currentNotebookId]={...data};localStorage.setItem('studyNotebookAppearances',JSON.stringify(map))}catch(e){console.warn('笔记本主题保存失败',e)}
+ }
+ window.applyAppearance=function(){
+   if(!document.body.classList.contains('inside-notebook')){alert('请先进入一本题库，再修改它的配色。');return}
+   let previous={};try{previous=JSON.parse(localStorage.getItem('studyNotebookAppearances')||'{}')[currentNotebookId]||{}}catch(e){}
+   const data={theme:document.getElementById('notebookThemeScope')?.dataset.theme||previous.theme||'walden',accent:document.getElementById('themeAccent').value,bg:document.getElementById('themeBg').value,wallpaper:pendingWallpaper||previous.wallpaper||'',opacity:Number(document.getElementById('wallpaperOpacity').value),palette:previous.palette||null};
+   if(data.theme==='custom') data.palette=buildCustomPalette(data.accent,data.bg);
+   try{saveCurrentNotebookAppearance(data);setAppearance(data)}catch(e){alert('保存失败，可能是壁纸文件过大。请换一张较小的图片。')}
+ };
+ window.clearWallpaper=function(){if(!document.body.classList.contains('inside-notebook')){alert('请先进入一本题库。');return}pendingWallpaper=null;const map=JSON.parse(localStorage.getItem('studyNotebookAppearances')||'{}');const d=map[currentNotebookId]||{theme:'walden'};d.wallpaper='';saveCurrentNotebookAppearance(d);setAppearance(d);document.getElementById('wallpaperFile').value=''};
+ window.resetAppearance=function(){if(!document.body.classList.contains('inside-notebook')){alert('请先进入一本题库。');return}pendingWallpaper=null;const d=currentNotebookId==='notebook-intl'?{theme:'grape',accent:'#66558D',bg:'#F8F4E9',opacity:0,wallpaper:''}:{theme:'walden',accent:'#63BAD9',bg:'#F9F7EA',opacity:0,wallpaper:''};saveCurrentNotebookAppearance(d);setAppearance(d);document.getElementById('themeAccent').value='#63BAD9';document.getElementById('themeBg').value='#F9F7EA';document.getElementById('wallpaperOpacity').value=0;document.getElementById('opacityValue').textContent='0%'};
+ function restoreAppearance(){/* 不再从旧的全局 studyAppearance 恢复；每本题库只从 studyNotebookAppearances[notebookId] 读取。 */}
+
+
+ let notebooks=[],currentNotebookId='notebook-intl';
+ function allSections(){return Array.from(document.querySelectorAll('section.section'))}
+ function allItems(){return Array.from(document.querySelectorAll('section.section details.item')).filter(item=>item.closest('section.section')?.dataset.notebookId===currentNotebookId)}
+ function allItemsEverywhere(){return Array.from(document.querySelectorAll('section.section details.item'))}
+ function notebookSections(id){return allSections().filter(sec=>sec.dataset.notebookId===id)}
+ function saveNotebooks(){localStorage.setItem('studyNotebooks',JSON.stringify(notebooks))}
+ function initNotebooks(){
+   try{notebooks=JSON.parse(localStorage.getItem('studyNotebooks')||'[]')}catch(e){notebooks=[]}
+   const base=notebooks.find(n=>n.id==='notebook-intl');
+   if(!base)notebooks.unshift({id:'notebook-intl',name:'国际私法期末复习',created:Date.now()});
+   allSections().forEach(sec=>{if(!sec.dataset.notebookId)sec.dataset.notebookId='notebook-intl'});
+   notebooks.filter(n=>n.id!=='notebook-intl').forEach(nb=>{
+     ['terms','short','cases','choice'].forEach((k,i)=>makeNotebookSection(nb,k,['名词解释','简答题','案例分析','选择题'][i]));
+   });
+   // The existing exam material lives together in the first notebook.
+   saveNotebooks();renderNotebookHome();backToNotebooks();
+ }
+ function makeNotebookSection(nb,id,name){
+   const fullId=nb.id==='notebook-intl'?id:nb.id+'__'+id;
+   if(document.getElementById(fullId))return fullId;
+   const sec=document.createElement('section');sec.className='section';sec.id=fullId;sec.dataset.notebookId=nb.id;
+   sec.innerHTML='<div class="sectionhead"><h2></h2><span class="count">0 道题目</span></div>';sec.querySelector('h2').textContent=name;
+   document.getElementById('notebookSectionHost').appendChild(sec);sectionNames[fullId]=name;return fullId;
+ }
+ function renderNotebookHome(){
+   const grid=document.getElementById('notebookGrid');if(!grid)return;grid.innerHTML='';
+   notebooks.forEach(nb=>{
+    const card=document.createElement('div');card.className='navcard';card.style.cursor='pointer';
+    const count=allItemsEverywhere().filter(x=>x.closest('section.section')?.dataset.notebookId===nb.id).length;
+    card.innerHTML='<div class="navnum">STUDY NOTEBOOK</div><div class="navtitle"></div><div class="navdesc"></div><div style="display:flex;gap:8px;margin-top:12px"><button class="toolbtn primary" type="button">打开题库</button><button class="toolbtn" type="button" style="border-color:#efcaca;color:#bd5555">删除</button></div>';
+    card.querySelector('.navtitle').textContent=nb.name;card.querySelector('.navdesc').textContent=count+' 道题目 · 独立分类与复习记录';
+    card.querySelector('.toolbtn.primary').onclick=()=>enterNotebook(nb.id);
+    card.querySelectorAll('button')[1].onclick=e=>{e.stopPropagation();deleteNotebook(nb.id)};
+    grid.appendChild(card);
+   });
+ }
+ function createNotebook(){
+   const name=prompt('给新笔记本起个名字，例如：民法复习');if(!name||!name.trim())return;
+   const nb={id:'notebook-'+Date.now(),name:name.trim(),created:Date.now()};notebooks.push(nb);
+   ['terms','short','cases','choice'].forEach((k,i)=>makeNotebookSection(nb,k,['名词解释','简答题','案例分析','选择题'][i]));
+   saveNotebooks();saveCustomState();renderNotebookHome();enterNotebook(nb.id);
+ }
+ window.createNotebook=createNotebook;
+ function renameActiveNotebook(){
+   const nb=notebooks.find(n=>n.id===currentNotebookId);if(!nb)return;
+   const name=prompt('修改笔记本名称',nb.name);if(!name||!name.trim())return;nb.name=name.trim();saveNotebooks();document.getElementById('activeNotebookTitle').textContent=nb.name;renderNotebookHome();
+ }
+ window.renameActiveNotebook=renameActiveNotebook;
+ function deleteNotebook(id){
+   const nb=notebooks.find(n=>n.id===id);if(!nb)return;
+   if(notebooks.length===1){alert('至少保留一个笔记本。');return}
+   const count=allItemsEverywhere().filter(x=>x.closest('section.section')?.dataset.notebookId===id).length;
+   if(!confirm('确定删除笔记本「'+nb.name+'」及其中 '+count+' 道题目吗？此操作无法自动恢复。'))return;
+   notebookSections(id).forEach(sec=>{delete sectionNames[sec.id];sec.remove()});
+   notebooks=notebooks.filter(n=>n.id!==id);saveNotebooks();saveCustomState();renderNotebookHome();if(currentNotebookId===id)backToNotebooks();
+ }
+ function enterNotebook(id,initial=false){
+   const nb=notebooks.find(n=>n.id===id);if(!nb)return;currentNotebookId=id;document.body.classList.add("inside-notebook");
+   document.getElementById('notebookHome').style.display='none';document.getElementById('notebookToolbar').style.display='flex';
+   document.getElementById('activeNotebookTitle').textContent=nb.name;
+   try{
+     const map=JSON.parse(localStorage.getItem('studyNotebookAppearances')||'{}');
+     // 一次性恢复国际私法题库原先的奶油白 + 海盐葡萄卡片配色；之后仍可在笔记本主题里自由更换。
+     const migrationKey='studyNotebookInnerPaletteRestoreV1';
+     if(id==='notebook-intl'&&!localStorage.getItem(migrationKey)){
+       map[id]={...(map[id]||{}),theme:'grape',accent:'#66558D',bg:'#F8F4E9',opacity:0,wallpaper:''};
+       localStorage.setItem('studyNotebookAppearances',JSON.stringify(map));
+       localStorage.setItem(migrationKey,'1');
+     }
+     const appearance=map[id]||(id==='notebook-intl'?{theme:'grape',accent:'#66558D',bg:'#F8F4E9',opacity:0}:{theme:'walden',accent:'#63BAD9',bg:'#F9F7EA',opacity:0});
+     if(appearance){
+       setAppearance(appearance);
+       // 进入题库时，把中间主内容画布的底色也切换为当前题库主题色；不再透出页面主题的粉色/其他背景。
+       const notebookCanvasBg=(appearance.palette&&appearance.palette.bg)||appearance.bg||'#F8F4E9';
+       document.body.style.setProperty('--notebook-canvas-bg',notebookCanvasBg);
+       const accent=document.getElementById('themeAccent'),bg=document.getElementById('themeBg'),opacity=document.getElementById('wallpaperOpacity'),op=document.getElementById('opacityValue');
+       if(accent)accent.value=appearance.accent||'#63BAD9';
+       if(bg)bg.value=appearance.bg||'#F9F7EA';
+       if(opacity)opacity.value=appearance.opacity||0;
+       if(op)op.textContent=(appearance.opacity||0)+'%';
+     }
+   }catch(e){console.warn('读取笔记本主题失败',e)}
+   allSections().forEach(sec=>sec.style.display=sec.dataset.notebookId===id?'':'none');
+   document.getElementById('homeWorkspace').style.display='none';
+   document.getElementById('workspaceDynamic').classList.remove('active');
+   document.querySelector('.editor-tools').style.display='';
+   refreshCategoryOptions();refreshControls();refreshCollectionButtons();
+   if(!initial)showWorkspace('home');
+ }
+ /* Expose the real notebook opener so the independent-page router can wrap it.
+    Without this bridge, the router sees window.enterNotebook as undefined:
+    opening a notebook from the notebook list leaves the content wrappers hidden. */
+ window.enterNotebook=enterNotebook;
+ function backToNotebooks(){
+   document.body.classList.remove("inside-notebook");
+   document.body.style.removeProperty('--notebook-canvas-bg');
+   document.getElementById('appearancePanel')?.classList.remove('show');
+   document.getElementById('notebookHome').style.display='block';document.getElementById('notebookToolbar').style.display='none';
+   document.querySelector('.editor-tools').style.display='none';document.getElementById('homeWorkspace').style.display='none';
+   document.getElementById('workspaceDynamic').classList.remove('active');
+   document.getElementById('flashcardView').style.display='none';allSections().forEach(sec=>sec.style.display='none');
+   renderNotebookHome();
+ }
+ window.backToNotebooks=backToNotebooks;
+
+ window.expandAllQuestions=function(){allItems().forEach(item=>item.open=true)};
+ window.collapseAllQuestions=function(){allItems().forEach(item=>item.open=false)};
+ function sectionFor(el){return el.closest('section.section')?.id || 'terms'}
+ function encode(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ function textToHtml(s){return encode(s).replace(/\n/g,'<br>')}
+ function addControls(item){
+   if(item.dataset.controlsAdded==='1') return;
+   item.dataset.controlsAdded='1';
+   const row=document.createElement('div'); row.className='edit-inline';
+   row.innerHTML='<button type="button" data-edit>编辑题目/答案</button><button type="button" class="delete-btn" data-delete>删除题目</button>';
+   item.appendChild(row);
+   const actions=document.createElement('div');actions.className='item-actions';
+   actions.innerHTML='<button type="button" data-mistake>↺ 标记错题</button><button type="button" data-correct>✓ 本题答对</button><button type="button" data-favorite>☆ 收藏</button>';
+   item.appendChild(actions);
+   const key=item.dataset.itemKey || (item.dataset.itemKey='item-'+Math.random().toString(36).slice(2));
+   actions.querySelector('[data-mistake]').onclick=()=>toggleCollection('mistakes',key);
+   actions.querySelector('[data-favorite]').onclick=()=>toggleCollection('favorites',key);
+   actions.querySelector('[data-correct]').onclick=()=>markCorrect(key);
+   row.querySelector('[data-edit]').addEventListener('click',()=>editItem(item));
+   row.querySelector('[data-delete]').addEventListener('click',()=>{
+     if(confirm('确定删除这道题吗？此操作会立即从当前页面移除。')){if(item.dataset.custom!=='1' && item.dataset.itemKey){window.__deletedBaseKeys=window.__deletedBaseKeys||[];window.__deletedBaseKeys.push(item.dataset.itemKey);}item.remove();saveCustomState();}
+   });
+ }
+
+ function addHighlightTools(item){
+   const answer=item.querySelector('.answer');
+   if(!answer || answer.querySelector('.answer-tools'))return;
+   const bar=document.createElement('div');bar.className='answer-tools';
+   bar.innerHTML='<button type="button" class="mark-selection">✦ 标记选中文字</button><button type="button" class="clear-highlights">清除本题标记</button><span class="highlight-tip">先选中答案中的文字，再点标记</span>';
+   answer.insertBefore(bar,answer.firstChild);
+   const markBtn=bar.querySelector('.mark-selection');
+   markBtn.addEventListener('pointerdown',e=>e.preventDefault());
+   markBtn.addEventListener('click',()=>{
+     const sel=window.getSelection();
+     if(!sel || sel.rangeCount===0 || sel.isCollapsed){alert('请先长按并选中答案中的一段文字。');return;}
+     const range=sel.getRangeAt(0);
+     if(!answer.contains(range.commonAncestorContainer)){alert('请选中本题答案里的文字。');return;}
+     try{
+       const mark=document.createElement('mark');mark.className='answer-highlight';
+       mark.appendChild(range.extractContents());range.insertNode(mark);
+       sel.removeAllRanges();saveCustomState();
+     }catch(err){alert('这段文字暂时无法标记，请缩小选中文字范围后再试。');}
+   });
+   bar.querySelector('.clear-highlights').addEventListener('click',()=>{
+     answer.querySelectorAll('mark.answer-highlight').forEach(mark=>{
+       mark.replaceWith(...Array.from(mark.childNodes));
+     });
+     saveCustomState();
+   });
+ }
+
+ function refreshControls(){allItems().forEach(addHighlightTools);allItems().forEach(addControls);document.querySelectorAll('.edit-inline').forEach(x=>x.style.display=editMode?'flex':'none')}
+ window.toggleEditMode=function(){
+   editMode=!editMode;
+   document.getElementById('editModeBtn').textContent=editMode?'关闭编辑模式':'开启编辑模式';
+   refreshControls();
+ };
+ let editorPlaceholder=null;
+ function dockEditorAfter(anchor){
+   if(!editorPlaceholder){
+     editorPlaceholder=document.createComment('editor-panel-home');
+     panel.parentNode.insertBefore(editorPlaceholder,panel);
+   }
+   panel.classList.add('inline-editor','show');
+   if(anchor&&anchor.parentNode)anchor.insertAdjacentElement('afterend',panel);
+   else if(editorPlaceholder.parentNode)editorPlaceholder.parentNode.insertBefore(panel,editorPlaceholder.nextSibling);
+   panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+ }
+ function restoreEditorHome(){
+   panel.classList.remove('inline-editor','show');
+   if(editorPlaceholder&&editorPlaceholder.parentNode){
+     editorPlaceholder.parentNode.insertBefore(panel,editorPlaceholder.nextSibling);
+     editorPlaceholder.remove();
+   }
+   editorPlaceholder=null;
+ }
+ window.openEditor=function(){
+   editing=null;document.getElementById('editorHeading').textContent='添加题目与答案';
+   qInput.value='';aInput.value='';sectionInput.value='terms';
+   dockEditorAfter(null);
+ };
+ window.closeEditor=function(){restoreEditorHome();editing=null};
+ function editItem(item){
+   editing=item;
+   document.getElementById('editorHeading').textContent='编辑题目与答案';
+   const summary=item.querySelector('summary');
+   qInput.value=summary.querySelector('.qtext')?.textContent.trim() || summary.textContent.replace('⌄','').replace(/^(名词|简答|案例方向|选择|补充)\\s*\\d*\\s*/,'').trim();
+   const answerCopy=item.querySelector('.answer')?.cloneNode(true);
+   answerCopy?.querySelector('.answer-tools')?.remove();
+   aInput.value=answerCopy?.innerText.trim() || '';
+   sectionInput.value=sectionFor(item);
+   dockEditorAfter(item);
+ }
+function buildItem(section,q,a){
+   const item=document.createElement('details');item.className='item';item.dataset.custom='1';
+   const summary=document.createElement('summary');
+   const tag=document.createElement('span');tag.className='qtag';tag.textContent='新增题目';
+   const title=document.createElement('span');title.className='qtext';title.textContent=q;
+   const arrow=document.createElement('span');arrow.className='arrow';arrow.textContent='⌄';
+   summary.append(tag,title,arrow);
+   const answer=document.createElement('div');answer.className='answer';
+   const p=document.createElement('p');p.textContent=a;answer.appendChild(p);
+   item.append(summary,answer);return item;
+ }
+ window.saveEditor=function(){
+   const q=qInput.value.trim(),a=aInput.value.trim(),section=sectionInput.value;
+   if(!q||!a){alert('请先填写题目和答案。');return}
+   const wasEditing=!!editing;
+   let nextItem=null;
+   if(editing){
+     const current=editing;
+     if(document.getElementById('continuousEdit')?.checked){
+       const siblings=Array.from(current.parentElement?.querySelectorAll(':scope > details.item')||[]);
+       nextItem=siblings[siblings.indexOf(current)+1]||null;
+     }
+     const summary=current.querySelector('summary');
+     let title=summary.querySelector('.qtext');
+     if(!title){
+       const tag=summary.querySelector('.qtag');
+       summary.innerHTML='';
+       const t=document.createElement('span');t.className='qtag';t.textContent=tag?.textContent||'自定义';
+       title=document.createElement('span');title.className='qtext';title.textContent=q;
+       const ar=document.createElement('span');ar.className='arrow';ar.textContent='⌄';
+       summary.append(t,title,ar);
+     }else title.textContent=q;
+     const ans=current.querySelector('.answer');ans.innerHTML='';
+     const p=document.createElement('p');p.textContent=a;ans.appendChild(p);
+     if(sectionFor(current)!==section){document.getElementById(section).appendChild(current)}
+   }else{
+     const item=buildItem(section,q,a);
+     item.dataset.itemKey='custom-'+(++customCounter);
+     document.getElementById(section).appendChild(item);
+     addControls(item);
+   }
+   refreshControls();saveCustomState();
+   if(wasEditing&&document.getElementById('continuousEdit')?.checked&&nextItem){
+     editItem(nextItem);
+     return;
+   }
+   closeEditor();
+ };
+let collections={mistakes:[],favorites:[]}; let correctStreak={};
+ let currentWorkspace='home',dailySet=[];
+ function itemKey(item){if(!item.dataset.itemKey)item.dataset.itemKey='item-'+Math.random().toString(36).slice(2);return item.dataset.itemKey}
+ function loadCollections(){try{collections=JSON.parse(localStorage.getItem('studyCollections')||'{"mistakes":[],"favorites":[]}')}catch(e){collections={mistakes:[],favorites:[]}}}
+ function saveCollections(){localStorage.setItem('studyCollections',JSON.stringify(collections));updateCollectionCounts();refreshCollectionButtons()}
+ function updateCollectionCounts(){document.getElementById('mistakeCount').textContent=collections.mistakes.length;document.getElementById('favoriteCount').textContent=collections.favorites.length;if(typeof updateHomeMetrics==='function')updateHomeMetrics()}
+ function toggleCollection(type,key){const arr=collections[type];const i=arr.indexOf(key);if(i>=0)arr.splice(i,1);else arr.push(key);saveCollections();if(currentWorkspace===type)renderWorkspace(type)}
+ function refreshCollectionButtons(){
+   allItems().forEach(item=>{const key=itemKey(item),a=item.querySelector('.item-actions');if(!a)return;
+    const m=a.querySelector('[data-mistake]'),f=a.querySelector('[data-favorite]');
+    m.classList.toggle('on',collections.mistakes.includes(key));m.textContent=collections.mistakes.includes(key)?'✓ 已加入错题本':'↺ 标记错题';
+    f.classList.toggle('on',collections.favorites.includes(key));f.textContent=collections.favorites.includes(key)?'★ 已收藏':'☆ 收藏';
+   });
+ }
+ function findByKey(key){return allItems().find(x=>itemKey(x)===key)}
+ window.showWorkspace=function(view){
+   currentWorkspace=view;document.querySelectorAll('.side-link[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+   const home=document.getElementById('homeWorkspace');
+   home.classList.toggle('active',view==='home');home.style.display=view==='home'?'block':'none';
+   document.querySelectorAll('section.section').forEach(sec=>sec.style.display=(view==='home'&&sec.dataset.notebookId===currentNotebookId)?'':'none');
+   if(view==='home'){
+     const nb=notebooks.find(n=>n.id===currentNotebookId);
+     home.innerHTML='<h2></h2><div class="grid" id="activeNotebookCategories"></div>';
+     home.querySelector('h2').textContent=(nb?.name||'当前笔记本')+' · 分类目录';
+     const g=home.querySelector('#activeNotebookCategories');
+     notebookSections(currentNotebookId).forEach((sec,i)=>{
+       const id=sec.id;if(id==='extra')return;
+       const a=document.createElement('a');a.className='navcard';a.href='#'+id;
+       a.innerHTML='<div class="navnum"></div><div class="navtitle"></div><div class="navdesc"></div>';
+       a.querySelector('.navnum').textContent=String(i+1).padStart(2,'0')+' / CATEGORY';
+       a.querySelector('.navtitle').textContent=sectionNames[id]||sec.querySelector('h2')?.textContent||'分类';
+       a.querySelector('.navdesc').textContent=sec.querySelectorAll('details.item').length+' 道题目';
+       a.onclick=e=>{e.preventDefault();sec.scrollIntoView({behavior:'smooth',block:'start'})};g.appendChild(a);
+     });
+   }
+   document.getElementById('flashcardView').style.display='none';
+   const dynamic=document.getElementById('workspaceDynamic');dynamic.classList.toggle('active',view!=='home');dynamic.innerHTML='';
+   if(view!=='home')renderWorkspace(view);
+   document.getElementById('appSidebar').classList.remove('open');
+ };
+ function updateBulkCount(){const host=document.getElementById('workspaceDynamic');const n=host.querySelectorAll('.bulk-delete-check:checked').length;const b=host.querySelector('#deleteSelected');if(b)b.textContent='删除选中题目（'+n+'）'}
+ function renderWorkspace(view){
+   const host=document.getElementById('workspaceDynamic');host.innerHTML='';
+   const titles={all:'全部题目',mistakes:'错题本',favorites:'收藏夹',daily:'每日随机复习'};
+   const head=document.createElement('div');head.className='workspace-head';head.innerHTML='<h2>'+titles[view]+'</h2>';
+   if(view==='daily'){
+     const controls=document.createElement('div');controls.style.cssText='display:flex;gap:7px;align-items:center;flex-wrap:wrap';
+     controls.innerHTML='<label style="font-size:12px;color:#77849a">抽取</label><select id="dailyAmount" style="border:1px solid #dce7f2;border-radius:9px;padding:7px"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select><button class="toolbtn primary" id="drawDaily">今日抽题</button>';
+     head.appendChild(controls);
+   }
+   host.appendChild(head);
+   if(view==='mistakes'){
+     const settings=document.createElement('div');settings.className='mistake-settings';
+     settings.innerHTML='<label>连续答对 <select id="correctTarget"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option></select> 次后自动移出错题本</label> <button class="toolbtn" id="clearMistakes">清空错题本</button>';
+     head.insertAdjacentElement('afterend',settings);
+     settings.querySelector('#correctTarget').value=localStorage.getItem('studyCorrectTarget')||'3';
+     settings.querySelector('#correctTarget').onchange=e=>localStorage.setItem('studyCorrectTarget',e.target.value);
+     settings.querySelector('#clearMistakes').onclick=()=>{if(confirm('确定清空全部错题吗？不会删除原题。')){collections.mistakes=[];correctStreak={};localStorage.setItem('studyCorrectStreak','{}');saveCollections();renderWorkspace('mistakes')}};
+   }
+   const list=document.createElement('div');list.id='workspaceItems';host.appendChild(list);
+   if(view==='all'){
+     const bulk=document.createElement('div');bulk.className='mistake-settings';
+     bulk.innerHTML='<label><input type="checkbox" id="bulkMode"> 开启批量选择</label> <button class="toolbtn" id="selectAllVisible">全选当前笔记本</button> <button class="toolbtn" id="deleteSelected" style="border-color:#efcaca;color:#bd5555">删除选中题目（0）</button><span class="editor-hint">可一次清理导入错误或多余的题目。</span>';
+     host.insertBefore(bulk,list);
+     bulk.querySelector('#bulkMode').onchange=e=>{list.querySelectorAll('.bulk-delete-check').forEach(x=>x.style.display=e.target.checked?'inline-block':'none')};
+     bulk.querySelector('#selectAllVisible').onclick=()=>{list.querySelectorAll('.bulk-delete-check').forEach(x=>x.checked=true);updateBulkCount()};
+     bulk.querySelector('#deleteSelected').onclick=()=>{const checks=[...list.querySelectorAll('.bulk-delete-check:checked')];if(!checks.length){alert('请先勾选要删除的题目');return}if(!confirm('确定删除选中的 '+checks.length+' 道题目吗？删除后无法自动恢复。'))return;checks.forEach(c=>{const original=findByKey(c.dataset.key);if(original){if(original.dataset.custom!=='1'&&original.dataset.itemKey){window.__deletedBaseKeys=window.__deletedBaseKeys||[];window.__deletedBaseKeys.push(original.dataset.itemKey)}original.remove()}});saveCustomState();renderWorkspace('all')};
+   }
+
+   let items=view==='all'?allItems():view==='mistakes'?collections.mistakes.map(findByKey).filter(Boolean):view==='favorites'?collections.favorites.map(findByKey).filter(Boolean):[];
+   if(view==='daily'){
+     const btn=head.querySelector('#drawDaily');
+     btn.onclick=()=>{const n=Number(head.querySelector('#dailyAmount').value);const pool=[...allItems()];for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}dailySet=pool.slice(0,n);renderWorkspace('daily')};
+     items=dailySet;
+     if(!dailySet.length){list.innerHTML='<div class="workspace-empty">点击「今日抽题」，从全部题目中随机抽取一组今日复习内容。</div>';return}
+   }
+   if(!items.length){list.innerHTML='<div class="workspace-empty">'+(view==='mistakes'?'还没有错题。遇到做错的题，点击题目下方「标记错题」即可收集。':view==='favorites'?'收藏夹还是空的。把重要题目加入收藏，之后可以集中复习。':'当前没有题目。')+'</div>';return}
+   items.forEach(item=>{
+     const clone=item.cloneNode(true);clone.open=false;clone.querySelectorAll('.edit-inline,.answer-tools,.item-actions').forEach(x=>x.remove());clone.dataset.workspaceClone='1';list.appendChild(clone);
+     if(view==='all'){
+       const check=document.createElement('input');check.type='checkbox';check.className='bulk-delete-check';check.dataset.key=itemKey(item);check.style.cssText='display:none;margin:8px 12px;transform:scale(1.15)';
+       check.onchange=updateBulkCount;clone.insertBefore(check,clone.firstChild);
+     }
+
+     if(view==='all' || view==='mistakes' || view==='favorites'){
+       const actions=document.createElement('div');actions.className='item-actions';
+       const key=itemKey(item);
+       if(view==='all'){
+         const del=document.createElement('button');del.textContent='删除题目';del.onclick=()=>{if(confirm('确定从题库中永久删除这道题吗？')){const original=findByKey(key);if(original){if(original.dataset.custom!=='1'&&original.dataset.itemKey){window.__deletedBaseKeys=window.__deletedBaseKeys||[];window.__deletedBaseKeys.push(original.dataset.itemKey)}original.remove();saveCustomState();}renderWorkspace('all')}};actions.appendChild(del);
+       } else if(view==='mistakes'){
+         const correct=document.createElement('button');correct.textContent='✓ 本题答对';correct.onclick=()=>markCorrect(key);actions.appendChild(correct);
+       } else {
+         const remove=document.createElement('button');remove.textContent='删除题目';remove.title='仅从收藏夹移除，不会删除题库中的原题';
+         remove.onclick=()=>{if(confirm('确定将这道题从收藏夹删除吗？题库中的原题不会被删除。')){collections.favorites=collections.favorites.filter(k=>k!==key);saveCollections();renderWorkspace('favorites')}};
+         actions.appendChild(remove);
+       }
+       clone.appendChild(actions);
+     }
+   });
+   if(view==='daily'){
+     const actions=document.createElement('div');actions.className='flash-controls';const again=document.createElement('button');again.className='toolbtn';again.textContent='重新抽取';again.onclick=()=>{const pool=[...allItems()];for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}dailySet=pool.slice(0,Number(document.getElementById('dailyAmount')?.value||10));renderWorkspace('daily')};actions.appendChild(again);list.appendChild(actions);
+   }
+ }
+ window.dailyCheckIn=function(){
+   const today=new Date().toLocaleDateString('en-CA');let log=[];
+   try{log=JSON.parse(localStorage.getItem('studyCheckins')||'[]')}catch(e){}
+   if(log.includes(today)){alert('今天已经打卡啦，明天继续保持！');return}
+   log.push(today);localStorage.setItem('studyCheckins',JSON.stringify(log));updateCheckinStatus();alert('今日打卡成功！累计打卡 '+log.length+' 天。'
+   );
+ };
+ function updateCheckinStatus(){const today=new Date().toLocaleDateString('en-CA');let log=[];try{log=JSON.parse(localStorage.getItem('studyCheckins')||'[]')}catch(e){}const el=document.getElementById('checkinStatus');if(el)el.textContent=log.includes(today)?'已打卡':'未打卡'}
+ window.applyPreset=function(name){
+   if(!document.body.classList.contains('inside-notebook')){alert('请先打开一本题库，再设置笔记本配色。');return}
+   const p={
+     walden:['#63BAD9','#F9F7EA'],mint:['#8D6C63','#F9F7EA'],
+     retro:['#4962A3','#F9F7EA'],pink:['#F8819B','#F9F7EA'],
+     guava:['#FF82A2','#FFF7EA'],island:['#225DAB','#F8F5E9'],
+     sage:['#6F8B78','#F7F4E8'],grape:['#302B58','#F8F4E9'],
+     mono:['#292929','#F4F4F1']
+   }[name]||['#63BAD9','#F9F7EA'];
+   document.getElementById('themeAccent').value=p[0];
+   document.getElementById('themeBg').value=p[1];
+   const map=(()=>{try{return JSON.parse(localStorage.getItem('studyNotebookAppearances')||'{}')}catch(e){return {}}})();
+   const previous=map[currentNotebookId]||{};
+   const data={theme:name,accent:p[0],bg:p[1],wallpaper:previous.wallpaper||'',opacity:Number(document.getElementById('wallpaperOpacity').value)};
+   saveCurrentNotebookAppearance(data);setAppearance(data)
+ };
+ function hexRgb(hex){const v=hex.replace('#','');return [parseInt(v.slice(0,2),16),parseInt(v.slice(2,4),16),parseInt(v.slice(4,6),16)]}
+ function toHex(rgb){return '#'+rgb.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('').toUpperCase()}
+ function mixHex(a,b,amount){const x=hexRgb(a),y=hexRgb(b);return toHex(x.map((v,i)=>v*(1-amount)+y[i]*amount))}
+ function buildCustomPalette(accent,bg){
+   const dark=mixHex(accent,'#172333',.58),pale=mixHex(accent,'#FFFFFF',.82),hero=mixHex(accent,'#FFFFFF',.68);
+   return {accent,bg,ink:dark,muted:mixHex(dark,'#FFFFFF',.38),soft:pale,line:mixHex(accent,'#FFFFFF',.70),gold:mixHex(accent,'#F1D996',.55),heroA:hero,heroB:mixHex(hero,'#FFFFFF',.22),heroC:bg,heroInk:dark,heroMuted:mixHex(dark,'#FFFFFF',.24),navBg:mixHex(bg,'#FFFFFF',.35),cardShadow:'rgba(40,55,70,.10)',ornament:mixHex(accent,'#FFFFFF',.5),tagBg:pale,tagInk:dark,surfaceAlt:mixHex(bg,accent,.06),highlight:mixHex(accent,'#FFFFFF',.78)};
+ }
+ function saveNamedPalette(){
+   if(!document.body.classList.contains('inside-notebook')){alert('请先进入一本题库，再保存它的配色。');return}
+   const name=document.getElementById('paletteName').value.trim();if(!name){alert('先给这套配色起个名字吧。');return}
+   let current={};try{current=JSON.parse(localStorage.getItem('studyNotebookAppearances')||'{}')[currentNotebookId]||{}}catch(e){}
+   const accent=document.getElementById('themeAccent').value,bg=document.getElementById('themeBg').value;
+   const palette=current.palette||buildCustomPalette(accent,bg);
+   const entry={id:'palette-'+Date.now(),name,accent,bg,palette,theme:'custom'};
+   let saved=[];try{saved=JSON.parse(localStorage.getItem('studyNamedPalettes')||'[]')}catch(e){}
+   saved.push(entry);
+   try{localStorage.setItem('studyNamedPalettes',JSON.stringify(saved));document.getElementById('paletteName').value='';renderSavedPalettes();alert('已保存「'+name+'」配色！')}catch(e){alert('保存失败，请尝试减少壁纸图片大小。')}
+ }
+ window.saveNamedPalette=saveNamedPalette;
+ function renderSavedPalettes(){
+   const box=document.getElementById('savedPaletteList');if(!box)return;let saved=[];
+   try{saved=JSON.parse(localStorage.getItem('studyNamedPalettes')||'[]')}catch(e){}
+   box.innerHTML='';
+   if(!saved.length){box.innerHTML='<div class="editor-hint">还没有保存的自定义配色。</div>';return}
+   saved.forEach(entry=>{
+     const row=document.createElement('div');row.className='saved-palette';
+     const sw=document.createElement('span');sw.className='saved-palette-swatches';
+     [entry.bg,entry.palette?.heroA||entry.accent,entry.accent,entry.palette?.ink||'#333333'].forEach(color=>{const dot=document.createElement('i');dot.style.background=color;sw.appendChild(dot)});
+     const label=document.createElement('span');label.className='saved-palette-name';label.textContent=entry.name;
+     const use=document.createElement('button');use.textContent='套用';use.onclick=()=>applyNamedPalette(entry.id);
+     const del=document.createElement('button');del.className='delete';del.textContent='×';del.title='删除配色';del.onclick=()=>deleteNamedPalette(entry.id);
+     row.append(sw,label,use,del);box.appendChild(row);
+   });
+ }
+ window.applyNamedPalette=function(id){
+   let saved=[];try{saved=JSON.parse(localStorage.getItem('studyNamedPalettes')||'[]')}catch(e){}
+   const entry=saved.find(x=>x.id===id);if(!entry)return;
+   if(!document.body.classList.contains('inside-notebook')){alert('请先进入一本题库，再应用笔记本配色。');return}
+   const previous=(()=>{try{return JSON.parse(localStorage.getItem('studyNotebookAppearances')||'{}')[currentNotebookId]||{}}catch(e){return {}}})();
+   const data={...entry,wallpaper:previous.wallpaper||'',opacity:Number(document.getElementById('wallpaperOpacity').value)};
+   document.getElementById('themeAccent').value=entry.accent;document.getElementById('themeBg').value=entry.bg;
+   saveCurrentNotebookAppearance(data);setAppearance(data);
+ };
+ window.deleteNamedPalette=function(id){
+   let saved=[];try{saved=JSON.parse(localStorage.getItem('studyNamedPalettes')||'[]')}catch(e){}
+   saved=saved.filter(x=>x.id!==id);localStorage.setItem('studyNamedPalettes',JSON.stringify(saved));renderSavedPalettes();
+ };
+ async function extractPalette(file){
+   const status=document.getElementById('paletteExtractStatus');
+   const setStatus=t=>{if(status)status.textContent=t};
+   setStatus('正在读取图片并快速分析主色……');
+   const reader=new FileReader();
+   reader.onload=()=>{
+     const img=new Image();
+     img.onload=async()=>{
+       // First provide a fast, useful result from pixel sampling. This does not wait for OCR libraries.
+       const c=document.createElement('canvas'),ctx=c.getContext('2d',{willReadFrequently:true});
+       const scale=Math.min(1,180/Math.max(img.width,img.height));
+       c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));
+       ctx.drawImage(img,0,0,c.width,c.height);
+       const data=ctx.getImageData(0,0,c.width,c.height).data;
+       const buckets=Array.from({length:36},()=>({r:0,g:0,b:0,w:0,count:0}));
+       const swatches=[];
+       for(let i=0;i<data.length;i+=4){
+         if(data[i+3]<160)continue;
+         const r=data[i],g=data[i+1],b=data[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn,sat=mx?d/mx:0,light=mx/255;
+         if(sat<.12||light<.12||light>.97)continue;
+         let h=0;if(d){if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h=(h*60+360)%360}
+         const bucket=buckets[Math.floor(h/10)%36],w=(.35+sat)*(1-Math.abs(light-.52)*.45);
+         bucket.r+=r*w;bucket.g+=g*w;bucket.b+=b*w;bucket.w+=w;bucket.count++;
+       }
+       const ranked=buckets.filter(x=>x.w).sort((a,b)=>b.w-a.w);
+       if(!ranked.length){setStatus('图片颜色较淡，暂时没有明显主色；仍可手动选择颜色。');return}
+       const primary=ranked[0],accent=toHex([primary.r/primary.w,primary.g/primary.w,primary.b/primary.w]);
+       const bg=mixHex(accent,'#FFFDF6',.91),palette=buildCustomPalette(accent,bg);
+       if(!document.body.classList.contains('inside-notebook')){alert('请先进入一本题库，再应用笔记本配色。');return}
+   const previous=(()=>{try{return JSON.parse(localStorage.getItem('studyNotebookAppearances')||'{}')[currentNotebookId]||{}}catch(e){return {}}})();
+       const apply=(a,b,p,notice)=>{
+         document.getElementById('themeAccent').value=a;document.getElementById('themeBg').value=b;
+         const appearance={theme:'custom',accent:a,bg:b,palette:p,wallpaper:previous.wallpaper||'',opacity:Number(document.getElementById('wallpaperOpacity').value)};
+         try{saveCurrentNotebookAppearance(appearance);setAppearance(appearance)}catch(e){}
+         setStatus(notice+' 主色 '+a+'，背景 '+b+'。可以命名后保存。');
+       };
+       apply(accent,bg,palette,'已快速提取图片主色。正在后台尝试读取图片中的色号；如果识别到，会自动优化配色。');
+
+       // OCR is a second-pass enhancement. Load asynchronously so a slow CDN never blocks initial feedback.
+       try{
+         setStatus('主色已提取。正在尝试识别图片上的色号（首次加载识别组件可能需要一些时间）……');
+         if(!window.Tesseract)await loadExternalScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+         const worker=await Tesseract.createWorker('eng');
+         const result=await worker.recognize(img);
+         await worker.terminate();
+         const text=result?.data?.text||'';
+         // Accept #RRGGBB, RRGGBB, #RGB and OCR variants with spaces / punctuation between digits.
+         const candidates=[];
+         const direct=text.match(/#?\s*[0-9a-f]{6}\b/gi)||[];
+         direct.forEach(v=>candidates.push(v.replace(/[^0-9a-f]/gi,'').toUpperCase()));
+         const compact=text.toUpperCase().replace(/[OQ]/g,'0').replace(/[IL|]/g,'1').replace(/S/g,'5');
+         const spaced=compact.match(/(?:[0-9A-F][\s:;,_-]*){6}/g)||[];
+         spaced.forEach(v=>candidates.push(v.replace(/[^0-9A-F]/g,'')));
+         const codes=[...new Set(candidates.filter(v=>/^[0-9A-F]{6}$/.test(v)).map(v=>'#'+v))];
+         if(codes.length){
+           const rgb=codes.map(hex=>({hex,rgb:hexRgb(hex)}));
+           const score=o=>{const [r,g,b]=o.rgb,mx=Math.max(r,g,b),mn=Math.min(r,g,b),sat=mx?(mx-mn)/mx:0,light=mx/255;return sat*1.15+(light>.2&&light<.9?.2:0)};
+           rgb.sort((a,b)=>score(b)-score(a));
+           const chosen=rgb[0].hex;
+           const pale=rgb.filter(o=>Math.min(...o.rgb)>185).sort((a,b)=>b.rgb.reduce((x,y)=>x+y,0)-a.rgb.reduce((x,y)=>x+y,0))[0];
+           const background=pale?.hex||mixHex(chosen,'#FFFDF6',.91);
+           apply(chosen,background,buildCustomPalette(chosen,background),'识别到图片色号：'+codes.join('、')+'。');
+         }else{
+           setStatus('已完成主色提取；图片中的色号未能可靠识别，已保留主色方案。可手动调整后保存。');
+         }
+       }catch(err){
+         console.warn('OCR未能加载或识别失败：',err);
+         setStatus('主色已提取成功；色号识别组件加载失败或网络较慢，已保留主色方案。');
+       }
+     };
+     img.onerror=()=>setStatus('图片读取失败，请换一张常见格式的图片再试。');
+     img.src=reader.result;
+   };
+   reader.onerror=()=>setStatus('读取图片失败，请重新选择。');
+   reader.readAsDataURL(file);
+ }
+ document.getElementById('paletteImage')?.addEventListener('change',e=>{if(e.target.files[0])extractPalette(e.target.files[0])});
+ function initBaseKeys(){
+   Object.keys(sectionNames).forEach(sec=>{
+     Array.from(document.querySelectorAll('#'+sec+' details.item')).forEach((item,i)=>{
+       if(!item.dataset.itemKey)item.dataset.itemKey='base-'+sec+'-'+i;
+     });
+   });
+ }
+ function saveCustomState(){
+   try{
+     const data=allItemsEverywhere().map(item=>({
+       key:item.dataset.itemKey||'',custom:item.dataset.custom==='1',section:sectionFor(item),
+       notebook:item.closest('section.section')?.dataset.notebookId||'notebook-intl',
+       q:item.querySelector('.qtext')?.textContent||item.querySelector('summary').textContent.replace('⌄','').trim(),
+       tag:item.querySelector('.qtag')?.textContent||'自定义',
+       a:(()=>{const copy=item.querySelector('.answer')?.cloneNode(true);copy?.querySelector('.answer-tools')?.remove();copy?.querySelectorAll('.edit-inline,.item-actions').forEach(x=>x.remove());return copy?.innerHTML||''})()
+     }));
+     const deleted=window.__deletedBaseKeys||[];
+     localStorage.setItem('intlPrivateLawEditorState',JSON.stringify({items:data,deleted,categories:Object.fromEntries(Object.entries(sectionNames).filter(([k])=>k.startsWith('customCategory-')||k.startsWith('knowledge-')))}));
+   }catch(e){}
+ }
+ function restoreCustomState(){
+   try{
+     const state=JSON.parse(localStorage.getItem('intlPrivateLawEditorState')||'null');if(!state)return;
+     Object.entries(state.categories||{}).forEach(([id,name])=>{
+       if(sectionNames[id])return;
+       const owner=(state.items||[]).find(x=>x.section===id)?.notebook||'notebook-intl';
+       const old=currentNotebookId;currentNotebookId=owner;addCategorySection(id,name);currentNotebookId=old;
+     });
+     window.__deletedBaseKeys=state.deleted||[];
+     window.__deletedBaseKeys.forEach(key=>{const gone=allItemsEverywhere().find(x=>x.dataset.itemKey===key);if(gone)gone.remove()});
+     (state.items||[]).forEach(d=>{
+       const nbid=d.notebook||'notebook-intl';let target=document.getElementById(d.section);
+       if(!target){
+         const nb=notebooks.find(n=>n.id===nbid);if(!nb)return;
+         const suffix=d.section.split('__').pop();const name=sectionNames[d.section]||({terms:'名词解释',short:'简答题',cases:'案例分析',choice:'选择题'}[suffix]||'自定义分类');
+         target=document.createElement('section');target.className='section';target.id=d.section;target.dataset.notebookId=nbid;target.innerHTML='<div class="sectionhead"><h2></h2><span class="count">自定义分类</span></div>';target.querySelector('h2').textContent=name;document.getElementById('notebookSectionHost').appendChild(target);sectionNames[d.section]=name;
+       }
+       let item=allItemsEverywhere().find(x=>x.dataset.itemKey===d.key);
+       if(d.custom&&!item){item=buildItem(d.section,d.q,d.a);item.dataset.itemKey=d.key||('custom-'+(++customCounter));item.dataset.notebookId=nbid;item.querySelector('.qtag').textContent=d.tag||'新增题目';target.appendChild(item)}
+       else if(item){
+         if((state.deleted||[]).includes(d.key)){item.remove();return}
+         const summary=item.querySelector('summary');let qspan=summary.querySelector('.qtext');
+
+         if(!qspan){
+
+           /* Remove the original raw title text before inserting .qtext; otherwise both are rendered. */
+
+           Array.from(summary.childNodes).filter(node=>node.nodeType===Node.TEXT_NODE).forEach(node=>node.remove());
+
+           qspan=document.createElement('span');qspan.className='qtext';summary.insertBefore(qspan,summary.querySelector('.arrow'));
+
+         }
+
+         qspan.textContent=d.q;const ans=item.querySelector('.answer');ans.innerHTML=d.a;
+         if(item.parentElement!==target)target.appendChild(item);
+       }
+     });
+   }catch(e){console.warn('restore notebook state',e)}
+ }
+ window.toggleExportPanel=function(){
+ const p=document.getElementById('exportPanel');p.classList.toggle('show');
+ const sel=document.getElementById('exportCategory');sel.innerHTML='';
+ Object.entries(sectionNames).filter(([id])=>document.getElementById(id)?.dataset.notebookId===currentNotebookId).forEach(([id,name])=>{const o=document.createElement('option');o.value=id;o.textContent=name;sel.appendChild(o)});
+ const extra=document.getElementById('extra');if(extra){const o=document.createElement('option');o.value='extra';o.textContent='补充复习材料';sel.appendChild(o)}
+ p.scrollIntoView({behavior:'smooth',block:'center'});
+};
+function exportItemsForSection(id){
+ const sec=document.getElementById(id);return sec?Array.from(sec.querySelectorAll('details.item')):[];
+}
+function exportSelectedCategory(){
+ const id=document.getElementById('exportCategory').value,fmt=document.getElementById('exportFormat').value;
+ const sec=document.getElementById(id),items=exportItemsForSection(id);
+ const title=sectionNames[id]||(id==='extra'?'补充复习材料':'复习内容');
+ if(!sec){alert('没有找到这个分类');return}
+ const rows=items.map((it,n)=>{
+  const q=it.querySelector('.qtext')?.textContent?.trim()||it.querySelector('summary')?.textContent?.trim()||'';
+  const a=it.querySelector('.answer')?.innerText?.trim()||'';
+  return {n:n+1,q,a};
+ });
+ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const html=`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:Arial,"Microsoft YaHei",sans-serif;max-width:900px;margin:36px auto;padding:0 24px;color:#26364a;line-height:1.8}h1{border-bottom:2px solid #dce8f5;padding-bottom:12px}article{break-inside:avoid;border:1px solid #e2eaf4;border-radius:12px;padding:16px;margin:14px 0}h3{margin:0 0 8px;color:#315f91}.notebook-theme-scope .answer{white-space:pre-wrap;background:#f6f9fc;padding:10px;border-radius:8px}
+
+/* ===== 最终隔离补丁：页面主题与题库主题分层 ===== */
+/* 题库打开时，页面主题不得再给中央工作区/外围留白/内容画布上色 */
+body.inside-notebook{
+  background:var(--notebook-canvas-bg,#F8F4E9)!important;
+}
+/* wrap 是页面布局容器，不能继续承接页面主题渐变，否则会透进题库 */
+body.inside-notebook .wrap,
+body.inside-notebook[data-page-theme="paper"] .wrap,
+body.inside-notebook[data-page-theme="sky"] .wrap,
+body.inside-notebook[data-page-theme="night"] .wrap,
+body.inside-notebook[data-page-theme="palette"] .wrap{
+  background:transparent!important;
+  background-image:none!important;
+}
+/* 题库内部所有内容区明确继承本题库 scope 的色板 */
+body.inside-notebook #notebookHeroTheme,
+body.inside-notebook #notebookThemeContent,
+body.inside-notebook #notebookThemeScope,
+body.inside-notebook #notebookSectionsTheme{
+  background-color:var(--bg)!important;
+  color:var(--ink)!important;
+}
+/* 顶部栏和侧边栏仍属于网站外壳，继续由页面主题控制 */
+body.inside-notebook .studio-topbar{
+  background:var(--nav-bg,#faf7f0)!important;
+  color:var(--page-ink,var(--ink))!important;
+}
+/* 页面主题变量只服务外壳；题库 scope 的 --bg/--ink/--accent 不被覆盖 */
+body.inside-notebook .notebook-theme-scope{
+  background-color:var(--bg)!important;
+  color:var(--ink)!important;
+}
+
+</style><h1>${esc(title)}</h1>${rows.map(r=>`<article><h3>${r.n}. ${esc(r.q)}</h3><div class="answer">${esc(r.a)}</div></article>`).join('')}</html>`;
+ const filename=(title.replace(/[\\/:*?"<>|]/g,'_')||'复习分类');
+ if(fmt==='html'||fmt==='doc'||fmt==='txt'){
+  let blob,name;
+  if(fmt==='txt'){blob=new Blob([rows.map(r=>`${r.n}. ${r.q}\n答案：${r.a}`).join('\n\n')],{type:'text/plain;charset=utf-8'});name=filename+'.txt'}
+  else {blob=new Blob([html],{type:fmt==='doc'?'application/msword':'text/html'});name=filename+(fmt==='doc'?'.doc':'.html')}
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);return;
+ }
+ if(fmt==='pdf'){const w=window.open('','_blank');if(!w){alert('浏览器拦截了打印窗口，请允许弹窗后重试');return}w.document.open();w.document.write(html);w.document.close();w.onload=()=>{w.focus();w.print()};return}
+ if(fmt==='png'){
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="${Math.max(500,rows.length*230+180)}"><foreignObject width="1200" height="100%"><div xmlns="http://www.w3.org/1999/xhtml" style="font-family:Arial,'Microsoft YaHei',sans-serif;padding:40px;color:#26364a;background:#f6f9fc"><h1>${esc(title)}</h1>${rows.map(r=>`<div style="background:white;border:1px solid #dce6f1;border-radius:14px;padding:20px;margin:16px 0"><h3>${r.n}. ${esc(r.q)}</h3><p style="white-space:pre-wrap">${esc(r.a)}</p></div>`).join('')}</div></foreignObject></svg>`;
+  const blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'}),url=URL.createObjectURL(blob),img=new Image();
+  img.onload=()=>{const c=document.createElement('canvas');c.width=1200;c.height=img.height;const ctx=c.getContext('2d');ctx.fillStyle='#f6f9fc';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0);URL.revokeObjectURL(url);c.toBlob(b=>{if(!b){alert('图片生成失败，请改用 HTML 或 PDF');return}const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=filename+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)},'image/png')};
+  img.onerror=()=>{URL.revokeObjectURL(url);alert('当前浏览器无法将长图转换为 PNG，请改用 PDF 或 HTML')};img.src=url;
+ }
+}
+window.exportHTML=function(){
+   const clone=document.documentElement.cloneNode(true);
+   clone.querySelectorAll('.edit-inline,.item-actions').forEach(x=>x.remove());
+   clone.querySelectorAll('[data-controls-added]').forEach(x=>x.removeAttribute('data-controls-added'));
+   clone.querySelector('#editorPanel')?.classList.remove('show');
+   
+   const blob=new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html;charset=utf-8'});
+   const url=URL.createObjectURL(blob);const a=document.createElement('a');
+   a.href=url;a.download='国际私法期末复习_我的编辑版.html';a.click();
+   setTimeout(()=>URL.revokeObjectURL(url),1000);
+ };
+
+ let flashItems=[],flashIndex=0,studyLayout='list';
+ window.toggleStudyLayout=function(){
+   studyLayout=studyLayout==='list'?'cards':'list';const cards=studyLayout==='cards';
+   document.querySelectorAll('section.section').forEach(sec=>sec.style.display=cards?'none':'');
+   document.getElementById('flashcardView').style.display=cards?'block':'none';
+   document.getElementById('layoutToggleBtn').textContent=cards?'切换题目列表':'切换卡片背诵';
+   if(cards){flashItems=allItems();flashIndex=0;buildFlashDirectory();renderFlashcard()}
+ };
+ window.exitFlashcard=function(){if(studyLayout==='cards')toggleStudyLayout()};
+ window.filterFlashcardsByCategory=function(id){
+ flashItems=id==='all'?allItems():allItems().filter(x=>sectionFor(x)===id);flashIndex=0;buildFlashDirectory();renderFlashcard();
+};
+function buildFlashDirectory(){
+ const sel=document.getElementById('flashCategoryFilter'),list=document.getElementById('flashDirectoryList');if(!sel||!list)return;
+ const old=sel.value||'all';sel.innerHTML='<option value="all">全部题型</option>';
+ Object.entries(sectionNames).forEach(([id,name])=>{const o=document.createElement('option');o.value=id;o.textContent=name;sel.appendChild(o)});
+ const selected=sectionNames[old]||old; if([...sel.options].some(o=>o.value===old))sel.value=old;else sel.value='all';
+ list.innerHTML='';
+ const grouped={};flashItems.forEach((item,i)=>{const id=sectionFor(item);(grouped[id]??=[]).push({item,i})});
+ Object.entries(grouped).forEach(([id,entries])=>{
+  const heading=document.createElement('div');heading.style.cssText='grid-column:1/-1;font-weight:800;color:var(--accent);padding:8px 2px 0';heading.textContent=sectionNames[id]||'自定义分类';list.appendChild(heading);
+  entries.forEach(({item,i})=>{const b=document.createElement('button');b.type='button';b.className='navcard';b.style.cssText='text-align:left;cursor:pointer;color:var(--ink)';const q=item.querySelector('.qtext')?.textContent?.trim()||item.querySelector('summary')?.textContent?.trim()||'未命名题目';b.innerHTML=`<div class="navnum">第 ${i+1} 题</div><div class="navtitle"></div>`;b.querySelector('.navtitle').textContent=q;b.onclick=()=>{flashIndex=i;renderFlashcard();document.getElementById('flashcard').scrollIntoView({behavior:'smooth',block:'center'})};list.appendChild(b)});
+ });
+ if(!flashItems.length)list.innerHTML='<div class="workspace-empty">当前题型暂无题目。</div>';
+}
+function renderFlashcard(){
+   const card=document.getElementById('flashcard');card.classList.remove('flipped');
+   document.getElementById('flashCounter').textContent=flashItems.length?`${flashIndex+1} / ${flashItems.length}`:'0 / 0';
+   if(!flashItems.length){document.getElementById('flashQuestion').textContent='暂无题目';document.getElementById('flashAnswer').textContent='请先添加或导入题目';return}
+   const item=flashItems[flashIndex],summary=item.querySelector('summary');
+   const cleanQuestion=summary.querySelector('.qtext')?.textContent?.trim() || (()=>{const copy=summary.cloneNode(true);copy.querySelectorAll('.qtag,.arrow').forEach(el=>el.remove());return copy.textContent.replace('⌄','').trim()})();
+   document.getElementById('flashQuestion').textContent=cleanQuestion;
+   const typeNames={terms:'名词解释',short:'简答题',cases:'案例分析',choice:'选择题'};
+   const sectionId=sectionFor(item);
+   const typeLabel=typeNames[sectionId]||'自定义分类';
+   document.getElementById('flashType').textContent=typeLabel;
+   document.getElementById('flashTypeBack').textContent=typeLabel;
+   const ans=item.querySelector('.answer')?.cloneNode(true);ans?.querySelectorAll('.answer-tools,.edit-inline').forEach(x=>x.remove());
+   document.getElementById('flashAnswer').innerHTML=ans?.innerHTML||'尚未填写答案';
+ }
+ window.flipFlashcard=function(){document.getElementById('flashcard').classList.toggle('flipped')};
+ window.nextFlashcard=function(){if(flashItems.length){flashIndex=(flashIndex+1)%flashItems.length;renderFlashcard()}};
+ window.previousFlashcard=function(){if(flashItems.length){flashIndex=(flashIndex-1+flashItems.length)%flashItems.length;renderFlashcard()}};
+ window.shuffleFlashcards=function(){for(let i=flashItems.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[flashItems[i],flashItems[j]]=[flashItems[j],flashItems[i]]}flashIndex=0;renderFlashcard()};
+ window.toggleImportPanel=function(){const p=document.getElementById('importPanel');p.classList.toggle('show');p.scrollIntoView({behavior:'smooth',block:'center'})};
+ window.clearImportText=function(){document.getElementById('importText').value='';document.getElementById('importStatus').textContent='内容已清空。'};
+ function loadExternalScript(src){return new Promise((resolve,reject)=>{const el=document.createElement('script');el.src=src;el.onload=resolve;el.onerror=reject;document.head.appendChild(el)})}
+ document.getElementById('studyFile').addEventListener('change',async function(){
+   const f=this.files?.[0];if(!f)return;const status=document.getElementById('importStatus'),box=document.getElementById('importText');status.textContent='正在读取文件……';
+   try{let out='',ext=f.name.split('.').pop().toLowerCase();
+    if(ext==='txt'||ext==='md')out=await f.text();
+    else if(ext==='pdf'){if(!window.pdfjsLib)await loadExternalScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;let pages=[];for(let n=1;n<=pdf.numPages;n++){let pg=await pdf.getPage(n),c=await pg.getTextContent();pages.push(c.items.map(x=>x.str).join(' '))}out=pages.join('\\n\\n')}
+    else if(ext==='docx'){if(!window.mammoth)await loadExternalScript('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js');out=(await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value}
+    else throw new Error('支持 TXT、MD、PDF、DOCX 格式');
+    box.value=out;status.textContent=`已读取 ${f.name}，提取 ${out.length} 个字符。请检查内容后批量导入。`;
+   }catch(e){status.textContent='读取失败：'+e.message+'。也可以复制文档文字粘贴进文本框。'}
+ });
+
+ function inferQuestionSection(q,a=''){
+   const t=(q+' '+a).replace(/[\s\u3000]/g,'');
+   if(/案例分析|案例题|结合.*案例|某甲|某公司|甲乙双方|当事人.*纠纷|本案|案情|原告.*被告/.test(t))return 'cases';
+   if(/选择题|单项选择|多项选择|不定项|下列.*(正确|错误)|哪一项|哪些说法/.test(t)||/(^|\n)\s*[（(]?[A-DＡ-Ｄ][）)、.．、]/m.test(a))return 'choice';
+   if(/名词解释|概念解释|何谓|什么是|何为|概念是指/.test(q))return 'terms';
+   if(/简答题|简述|试述|论述|阐述|分析.*原则|说明.*制度|有哪些.*条件|构成要件|如何理解|谈谈/.test(q))return 'short';
+   return 'knowledge';
+ }
+
+ function cleanImportText(s){
+   // Keep numbering: it is one of the strongest signals for separating questions.
+   return String(s||'').replace(/\r/g,'').replace(/\u00a0/g,' ')
+     .replace(/[ \t]+\n/g,'\n')
+     .replace(/\n{3,}/g,'\n\n').trim();
+ }
+ function splitImportBlocks(raw){
+   const text=cleanImportText(raw);
+   if(!text)return [];
+   const lines=text.split('\n').map(x=>x.trim()).filter(Boolean);
+   const explicitLabel=/^(?:题目|问题|问|Q(?:uestion)?)\s*[:：、]?\s*/i;
+   const answerLabel=/^(?:参考答案|答案|答|解析|解答|Answer|Explanation)\s*[:：、]?\s*/i;
+   const optionLine=/^(?:[（(]?[A-HＡ-Ｈ][）)、.．、]|[①②③④⑤⑥⑦⑧⑨⑩]|[对错√×])\s*/;
+   const numbered=/^(?:(?:第)?[一二三四五六七八九十百]+[、.．)）]\s*|[（(]?\d{1,3}[）)、.．]\s*)/;
+   const questionLead=/^(?:请问|请|试述|简述|论述|说明|分析|阐述|解释|比较|辨析|评析|谈谈|如何|怎样|何谓|什么是|何为|根据.{0,24}(?:回答|分析|说明)|下列|以下|关于|判断|指出|结合.{0,20}(?:谈谈|分析|说明))/;
+   const looksQuestionStart=line=>{
+     const stripped=line.replace(explicitLabel,'').replace(numbered,'').replace(/^#+\s*/,'').trim();
+     if(!stripped)return false;
+     if(numbered.test(line) && !optionLine.test(line))return true;
+     if(explicitLabel.test(line))return true;
+     return questionLead.test(stripped) || /[？?]$/.test(stripped);
+   };
+
+   // First honor explicit Q labels; each labeled question runs until the next Q label.
+   const qIndexes=[];
+   lines.forEach((line,i)=>{if(explicitLabel.test(line))qIndexes.push(i)});
+   let groups=[];
+   if(qIndexes.length>=2){
+     for(let j=0;j<qIndexes.length;j++)groups.push(lines.slice(qIndexes[j],qIndexes[j+1]??lines.length));
+   }else{
+     // Split continuous, numbered handouts even when there are no blank lines.
+     let current=[];
+     for(let i=0;i<lines.length;i++){
+       const line=lines[i];
+       const isStart=looksQuestionStart(line);
+       const isOption=optionLine.test(line);
+       if(isStart && !isOption && current.length){
+         groups.push(current);current=[];
+       }
+       current.push(line);
+     }
+     if(current.length)groups.push(current);
+     // If there are real blank-line paragraphs, retain them as boundaries unless numbered splitting found more.
+     if(groups.length<=1){
+       const paras=text.split(/\n\s*\n+/).map(x=>x.trim()).filter(Boolean);
+       if(paras.length>1)groups=paras.map(p=>p.split('\n').map(x=>x.trim()).filter(Boolean));
+     }
+   }
+
+   const records=[];
+   groups.forEach(group=>{
+     if(!group.length)return;
+     let content=group.join('\n').trim();
+     content=content.replace(/^(?:题目|问题|问|Q(?:uestion)?)\s*[:：、]?\s*/i,'');
+     content=content.replace(/^(?:(?:第)?[一二三四五六七八九十百]+[、.．)）]\s*|[（(]?\d{1,3}[）)、.．]\s*)/,'').trim();
+     // Detect answer/explanation labels first. If absent, choices are treated as answer-side material.
+     const rows=content.split('\n');
+     let splitAt=rows.findIndex((line,i)=>i>0 && answerLabel.test(line));
+     if(splitAt<0)splitAt=rows.findIndex((line,i)=>i>0 && optionLine.test(line));
+     let q='',a='';
+     if(splitAt>0){
+       q=rows.slice(0,splitAt).join('\n').trim();
+       a=rows.slice(splitAt).join('\n').replace(/^(?:参考答案|答案|答|解析|解答|Answer|Explanation)\s*[:：、]?\s*/i,'').trim();
+     }else{
+       // Inline Q/A pair without line breaks.
+       const inline=content.match(/^([\s\S]{2,}?)(?:参考答案|答案|解析|解答)\s*[:：]\s*([\s\S]+)$/i);
+       if(inline){q=inline[1].trim();a=inline[2].trim();}
+       else{q=content;a='（原资料未提供答案，可稍后补充）';}
+     }
+     q=q.replace(/^(?:题目|问题|知识点|考点)\s*[:：]\s*/,'').trim();
+     // Discard category-only headings; they describe the following items, not a question themselves.
+     if(/^(?:名词解释|简答题|论述题|案例分析|案例题|选择题|单项选择题|多项选择题|知识点|补充内容|参考答案|答案|解析|目录|复习重点)[：:]?$/.test(q))return;
+     if(q)records.push({q,a:a||'（原资料未提供答案，可稍后补充）'});
+   });
+
+   // A single large text block may contain question sentences separated by punctuation.
+   // Split only on strong, recognizable question lead-ins; otherwise preserve the text intact.
+   if(records.length===1 && records[0].a.includes('未提供答案')){
+     const body=records[0].q;
+     const chunks=body.split(/(?=(?:^|\s)(?:简述|试述|论述|说明|分析|阐述|解释|比较|辨析|何谓|什么是|何为|请问|下列题目|根据题干))/g).map(x=>x.trim()).filter(x=>x.length>5);
+     if(chunks.length>1) return chunks.map(q=>({q,a:'（原资料未提供答案，可稍后补充）'}));
+   }
+   return records;
+ }
+ let importDraft=[];
+ function resolveActiveSection(type){
+   if(type==='knowledge')return ensureKnowledgeCategory();
+   const direct=document.getElementById(type);
+   if(direct?.dataset.notebookId===currentNotebookId)return type;
+   const scoped=currentNotebookId+'__'+type;
+   return document.getElementById(scoped)?scoped:type;
+ }
+ function ensureKnowledgeCategory(){
+   const id=currentNotebookId==='notebook-intl'?'knowledge':currentNotebookId+'__knowledge';
+   if(!sectionNames[id]){
+     sectionNames[id]='知识点 / 资料摘录';
+     addCategorySection(id,sectionNames[id]);
+     refreshCategoryOptions();saveCustomState();
+   }
+   return id;
+ }
+ function openImportReview(records){
+   importDraft=records.map((r,i)=>({...r,id:'draft-'+i,section:r.section||inferQuestionSection(r.q,r.a)}));
+   const old=document.getElementById('importReviewModal');if(old)old.remove();
+   const modal=document.createElement('div');modal.id='importReviewModal';modal.className='import-review-backdrop';
+   importDraft.forEach(r=>{r.section=resolveActiveSection(r.section)});
+   const activeCategoryOptions=Object.entries(sectionNames).filter(([id])=>document.getElementById(id)?.dataset.notebookId===currentNotebookId);
+   const rows=importDraft.map((r,i)=>`
+    <div class="import-review-row" data-index="${i}">
+     <div class="import-review-rowtop"><span>条目 ${i+1}</span><button type="button" class="review-remove" data-remove="${i}">移除此条</button></div>
+     <label>题目 / 标题</label><textarea data-field="q">${escapeImportHtml(r.q)}</textarea>
+     <label>答案 / 内容</label><textarea data-field="a">${escapeImportHtml(r.a)}</textarea>
+     <label>自动判断分类（可修改）</label><select data-field="section">${activeCategoryOptions.map(([id,name])=>`<option value="${escapeImportHtml(id)}" ${id===r.section?'selected':''}>${escapeImportHtml(name)}</option>`).join('')}<option value="__new__">＋新建自定义分类</option></select>
+     <input data-field="newcategory" class="review-new-category" placeholder="输入新分类名称" style="display:none">
+    </div>`).join('');
+   modal.innerHTML=`<div class="import-review-dialog"><div class="import-review-head"><div><div class="eyebrow">SMART IMPORT · REVIEW</div><h3>检查识别结果</h3><p>共识别 ${records.length} 条。每条都可以单独改题目、答案和分类；不确定的内容可以先删除或调整。</p></div><button type="button" class="review-close" aria-label="关闭">×</button></div><div class="import-review-list">${rows}</div><div class="import-review-foot"><button type="button" class="toolbtn" id="reviewAddRow">＋ 添加一条</button><button type="button" class="toolbtn" id="reviewCancel">取消</button><button type="button" class="toolbtn primary" id="reviewConfirm">确认导入题库</button></div></div>`;
+   document.body.appendChild(modal);
+   modal.querySelector('.review-close').onclick=()=>modal.remove();
+   modal.querySelector('#reviewCancel').onclick=()=>modal.remove();
+   modal.querySelectorAll('[data-field="section"]').forEach(sel=>sel.addEventListener('change',()=>{
+     const inp=sel.closest('.import-review-row').querySelector('[data-field="newcategory"]');
+     inp.style.display=sel.value==='__new__'?'block':'none';
+   }));
+   modal.querySelectorAll('[data-remove]').forEach(btn=>btn.onclick=()=>{btn.closest('.import-review-row').remove();renumberImportReview()});
+   modal.querySelector('#reviewAddRow').onclick=()=>{modal.remove();importDraft.push({q:'',a:'',section:ensureKnowledgeCategory()});openImportReview(importDraft)};
+   modal.querySelector('#reviewConfirm').onclick=confirmImportReview;
+ }
+ function escapeImportHtml(s){
+   return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ }
+ function renumberImportReview(){
+   document.querySelectorAll('#importReviewModal .import-review-row').forEach((row,i)=>row.querySelector('.import-review-rowtop span').textContent='条目 '+(i+1));
+ }
+ function confirmImportReview(){
+   const modal=document.getElementById('importReviewModal'),rows=[...modal.querySelectorAll('.import-review-row')],counts={};
+   let added=0;
+   rows.forEach(row=>{
+     const q=row.querySelector('[data-field="q"]').value.trim(),a=row.querySelector('[data-field="a"]').value.trim();
+     const sel=row.querySelector('[data-field="section"]');let section=sel.value;
+     if(section==='__new__'){
+       const name=row.querySelector('[data-field="newcategory"]').value.trim();
+       if(!name)return;
+       section='customCategory-'+Date.now()+'-'+added;
+       sectionNames[section]=name;addCategorySection(section,name);
+     }
+     if(!q)return;
+     if(!sectionNames[section])section=ensureKnowledgeCategory();
+     const item=buildItem(section,q,a||'（待补充答案）');item.dataset.itemKey='custom-'+(++customCounter);
+     document.getElementById(section).appendChild(item);addControls(item);addHighlightTools(item);
+     counts[section]=(counts[section]||0)+1;added++;
+   });
+   if(!added){alert('没有可导入的有效条目，请至少填写一条题目或标题。');return}
+   modal.remove();refreshCategoryOptions();refreshControls();saveCustomState();
+   const summary=Object.entries(counts).map(([id,n])=>(sectionNames[id]||'自定义分类')+' '+n+'条').join('；');
+   document.getElementById('importStatus').textContent=`已导入 ${added} 条内容：${summary}。`;
+   if(studyLayout==='cards'){flashItems=allItems();flashIndex=0;renderFlashcard()}
+ }
+ window.importAsQuestions=function(){
+   const raw=document.getElementById('importText').value.trim();if(!raw){alert('请先选择文件或粘贴内容');return}
+   const records=splitImportBlocks(raw);
+   if(!records.length){alert('暂时没有识别到可整理的内容。可以尝试粘贴文字，或检查文件是否成功提取文本。');return}
+   records.forEach(r=>{r.section=inferQuestionSection(r.q,r.a);if(r.section==='knowledge')ensureKnowledgeCategory()});
+   document.getElementById('importStatus').textContent=`已识别 ${records.length} 条候选内容，请在弹窗中检查并确认后再导入。`;
+   openImportReview(records);
+ };
+ document.getElementById('flashcard')?.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flipFlashcard()}});
+
+
+// ===== 独立自由笔记模块：与题库笔记本数据完全分开 =====
+let writingBooks=[],activeWritingBook=null,activeWritingNote=null,writingTimer=null;
+function loadWritingData(){try{writingBooks=JSON.parse(localStorage.getItem('freeWritingBooks')||'[]')}catch(e){writingBooks=[]}if(!writingBooks.length){writingBooks=[{id:'writing-default',name:'我的随手记',notes:[]}];saveWritingData()} }
+function saveWritingData(){localStorage.setItem('freeWritingBooks',JSON.stringify(writingBooks))}
+function openWritingNotebooks(){document.querySelectorAll('.workspace-view').forEach(x=>x.style.display='none');document.getElementById('notebookHome').style.display='none';document.getElementById('notebookToolbar').style.display='none';document.querySelectorAll('.editor-tools,.editor-panel').forEach(x=>{if(x.id!=='pageThemePanel')x.style.display='none'});document.getElementById('writingEditorSpace').style.display='none';document.getElementById('writingNotebookHome').style.display='block';renderWritingBooks();document.querySelectorAll('.side-link').forEach(x=>x.classList.remove('active'));document.getElementById('writingNotebookHome').scrollIntoView({block:'start',behavior:'smooth'})}
+function renderWritingBooks(){const g=document.getElementById('writingNotebookGrid');g.innerHTML='';writingBooks.forEach(b=>{const c=document.createElement('article');c.className='writing-book-card';c.innerHTML='<div><div class="writing-kicker">PERSONAL NOTES</div><h3></h3><p></p></div><button class="toolbtn primary">打开题库　→</button>';c.querySelector('h3').textContent=b.name;c.querySelector('p').textContent=(b.notes||[]).length+' 篇笔记 · 自由记录';c.querySelector('button').onclick=()=>enterWritingBook(b.id);g.appendChild(c)})}
+function createWritingNotebook(){const name=prompt('给记笔记的笔记本起个名字，例如：民法课堂笔记');if(!name||!name.trim())return;const b={id:'write-'+Date.now(),name:name.trim(),notes:[]};writingBooks.push(b);saveWritingData();renderWritingBooks();enterWritingBook(b.id)}
+function enterWritingBook(id){activeWritingBook=writingBooks.find(b=>b.id===id);if(!activeWritingBook)return;document.getElementById('writingNotebookHome').style.display='none';document.getElementById('writingEditorSpace').style.display='block';document.getElementById('writingNotebookTitle').textContent=activeWritingBook.name;if(!activeWritingBook.notes.length)createWritingNote();else selectWritingNote(activeWritingBook.notes[0].id);renderWritingNoteList()}
+function renderWritingNoteList(){const host=document.getElementById('writingNoteList');host.innerHTML='';(activeWritingBook?.notes||[]).forEach(n=>{const d=document.createElement('div');d.className='writing-note-item'+(n.id===activeWritingNote?' active':'');d.textContent=n.title||'未命名笔记';d.onclick=()=>selectWritingNote(n.id);host.appendChild(d)})}
+function createWritingNote(){if(!activeWritingBook)return;const n={id:'note-'+Date.now(),title:'新建笔记',content:'',paper:'grid',paperColor:'#fffdf8',inkColor:'#344054',lineColor:'#d9e2e8',fontSize:16,gridSize:24};activeWritingBook.notes.unshift(n);saveWritingData();selectWritingNote(n.id)}
+function selectWritingNote(id){flushWritingNote();const n=activeWritingBook.notes.find(x=>x.id===id);if(!n)return;activeWritingNote=id;document.getElementById('writingTitle').value=n.title||'';document.getElementById('writingContent').innerHTML=n.contentHTML||((n.content||'').split('\n').map(x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')).join('<br>'));document.getElementById('paperStyle').value=n.paper||'grid';document.getElementById('paperColor').value=n.paperColor||'#fffdf8';document.getElementById('inkColor').value=n.inkColor||'#344054';document.getElementById('lineColor').value=n.lineColor||'#d9e2e8';document.getElementById('writingFontSize').value=n.fontSize||16;document.getElementById('gridSize').value=n.gridSize||24;applyWritingPaper();renderWritingNoteList();}
+function applyWritingPaper(){const e=document.getElementById('writingContent'),style=document.getElementById('paperStyle').value;e.className='writing-paper '+({grid:'grid-paper',ruled:'ruled-paper',dot:'dot-paper',blank:'blank-paper',custom:'grid-paper'}[style]||'grid-paper');e.style.backgroundColor=document.getElementById('paperColor').value;e.style.color=document.getElementById('inkColor').value;e.style.fontSize=document.getElementById('writingFontSize').value+'px';const line=document.getElementById('lineColor').value,size=document.getElementById('gridSize').value,weight=document.getElementById('lineWeight').value;e.style.backgroundSize=(style==='ruled'?'100% '+(size+8)+'px':size+'px '+size+'px');if(style==='grid'||style==='custom')e.style.backgroundImage=`linear-gradient(${line} ${weight}px,transparent ${weight}px),linear-gradient(90deg,${line} ${weight}px,transparent ${weight}px)`;else if(style==='ruled')e.style.backgroundImage=`linear-gradient(transparent calc(100% - ${weight}px),${line} ${weight}px)`;else if(style==='dot')e.style.backgroundImage=`radial-gradient(${line} .9px,transparent .9px)`;else e.style.backgroundImage='none';document.getElementById('customPaperRow').style.display=style==='custom'?'flex':'none'}
+function flushWritingNote(){if(!activeWritingBook||!activeWritingNote)return;const n=activeWritingBook.notes.find(x=>x.id===activeWritingNote);if(!n)return;n.title=document.getElementById('writingTitle').value.trim()||'未命名笔记';n.contentHTML=document.getElementById('writingContent').innerHTML;n.content=document.getElementById('writingContent').innerText||'';n.paper=document.getElementById('paperStyle').value;n.paperColor=document.getElementById('paperColor').value;n.inkColor=document.getElementById('inkColor').value;n.lineColor=document.getElementById('lineColor').value;n.fontSize=Number(document.getElementById('writingFontSize').value);n.gridSize=Number(document.getElementById('gridSize').value);saveWritingData();document.getElementById('writingSaveStatus').textContent='已自动保存 · '+new Date().toLocaleTimeString()}
+function scheduleWritingSave(){clearTimeout(writingTimer);document.getElementById('writingSaveStatus').textContent='正在保存…';writingTimer=setTimeout(()=>{flushWritingNote();renderWritingNoteList()},450)}
+function deleteWritingNote(){if(!activeWritingBook||!confirm('确定删除这篇笔记吗？'))return;activeWritingBook.notes=activeWritingBook.notes.filter(n=>n.id!==activeWritingNote);activeWritingNote=null;saveWritingData();if(activeWritingBook.notes.length)selectWritingNote(activeWritingBook.notes[0].id);else createWritingNote();renderWritingNoteList()}
+function downloadWritingNote(){flushWritingNote();const n=activeWritingBook.notes.find(x=>x.id===activeWritingNote);const html='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>'+String(n.title||'笔记').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</title><body style="max-width:850px;margin:40px auto;padding:24px;font:16px/1.9 sans-serif;background:'+n.paperColor+';color:'+n.inkColor+'"><h1>'+String(n.title||'笔记')+'</h1>'+ (n.contentHTML||'')+'</body></html>';const blob=new Blob(['\ufeff',html],{type:'text/html;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(n.title||'笔记')+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function insertWritingImages(files){const editor=document.getElementById('writingContent');[...files].forEach(file=>{if(!file.type.startsWith('image/'))return;const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const max=1600,scale=Math.min(1,max/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);let data=canvas.toDataURL('image/jpeg',.84);const node=document.createElement('img');node.src=data;node.alt=file.name;node.style.maxWidth='100%';const sel=window.getSelection();if(sel&&sel.rangeCount&&editor.contains(sel.anchorNode)){const range=sel.getRangeAt(0);range.insertNode(node);range.setStartAfter(node);range.setEndAfter(node);sel.removeAllRanges();sel.addRange(range)}else{editor.appendChild(node)}scheduleWritingSave()};img.src=reader.result};reader.readAsDataURL(file)})}
+window.openWritingNotebooks=openWritingNotebooks;window.createWritingNotebook=createWritingNotebook;window.createWritingNote=createWritingNote;window.deleteWritingNote=deleteWritingNote;window.downloadWritingNote=downloadWritingNote;window.insertWritingImages=insertWritingImages;
+loadWritingData();
+['writingTitle','writingContent'].forEach(id=>document.getElementById(id).addEventListener('input',scheduleWritingSave));document.getElementById('writingImageFiles').addEventListener('change',e=>{insertWritingImages(e.target.files);e.target.value=''});['paperStyle','paperColor','inkColor','lineColor','writingFontSize','gridSize','lineWeight'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{applyWritingPaper();scheduleWritingSave()}));
+
+ initBaseKeys();initNotebooks();restoreCustomState();
+ if(localStorage.getItem('intlCustomCategoryQuestionsCleanedV3')!=='1'){
+   // 仅首启自动清理；用户之后可通过分类管理中的按钮再次手动清理。
+   const standardIds=new Set(['terms','short','cases','choice','extra']);
+   Array.from(document.querySelectorAll('section.section')).forEach(sec=>{
+     const id=sec.id||'',tail=id.split('__').pop();
+     if(!standardIds.has(id)&&!standardIds.has(tail))sec.querySelectorAll('details.item').forEach(item=>item.remove());
+   });
+   try{
+     const raw=localStorage.getItem('intlPrivateLawEditorState');
+     if(raw){
+       const state=JSON.parse(raw);
+       if(Array.isArray(state.items))state.items=state.items.filter(item=>{
+         const id=String(item.section||''),tail=id.split('__').pop();
+         return standardIds.has(id)||standardIds.has(tail);
+       });
+       localStorage.setItem('intlPrivateLawEditorState',JSON.stringify(state));
+     }
+     localStorage.setItem('intlCustomCategoryQuestionsCleanedV3','1');
+   }catch(e){console.warn('自动清理未能同步到本地存储，请在分类管理中使用一键清理',e)}
+   saveCustomState();
+ }
+ refreshCategoryOptions();restorePageTheme();renderSavedPalettes();loadCollections();refreshControls();refreshCollectionButtons();updateCollectionCounts();updateCheckinStatus();
+})();
+</script>
+
+<style>
+body.feature-routing .editor-panel{max-width:900px;margin:18px auto 40px;padding:24px}
+body.feature-routing .feature-page-heading{margin:8px 0 18px;padding-bottom:14px;border-bottom:1px solid var(--page-line,#e5e8eb)}
+body.feature-routing .feature-page-heading h2{margin:0 0 6px}
+body.feature-routing .feature-page-heading p{margin:0;color:#8994a0;font-size:13px}
+</style>
+<script>
+(function(){
+ const ids=['notebookHeroTheme','notebookThemeContent','notebookHome','notebookThemeScope','notebookSectionsTheme','writingNotebookHome','writingEditorSpace','flashcardView'];
+ const panelIds=['pageThemePanel','appearancePanel','categoryPanel','editorPanel','importPanel','exportPanel','flashDirectory'];
+ const el=id=>document.getElementById(id);
+ function hideAll(){
+   ids.forEach(id=>{if(el(id))el(id).style.display='none'});
+   panelIds.forEach(id=>{if(el(id))el(id).style.display='none'});
+   document.querySelectorAll('.editor-tools,.workspace-view,section.section').forEach(x=>x.style.display='none');
+   if(el('notebookToolbar'))el('notebookToolbar').style.display='none';
+ }
+ function active(page){
+   document.querySelectorAll('.side-link').forEach(b=>b.classList.remove('active'));
+   const selectors={
+     'page-theme':'.app-sidebar button[onclick*=page-theme]',
+     'notebook-theme':'.app-sidebar button[onclick*=notebook-theme]',
+     'writing':'.app-sidebar button[onclick*=writing]',
+     'notebooks':'.app-sidebar button[onclick*=notebooks]',
+     'mistakes':'.app-sidebar button[data-view=mistakes]',
+     'favorites':'.app-sidebar button[data-view=favorites]',
+     'new-question':'.app-sidebar button[onclick*=new-question]',
+     'categories':'.app-sidebar button[onclick*=categories]',
+     'daily':'.app-sidebar button[data-view=daily]',
+     'import':'.app-sidebar button[onclick*=import]',
+     'export':'.app-sidebar button[onclick*=export]'
+   };
+   if(selectors[page])document.querySelector(selectors[page])?.classList.add('active');
+   el('appSidebar')?.classList.remove('open');
+ }
+ window.showFeaturePage=function(page){
+   document.body.classList.add('feature-routing');
+   const hadNotebook=document.body.classList.contains('inside-notebook');
+   hideAll();active(page);
+   document.body.classList.remove('inside-notebook');
+   document.body.style.removeProperty('--notebook-canvas-bg');
+   if(page==='page-theme'){
+     el('notebookThemeScope').style.display='block';el('pageThemePanel').style.display='block';
+   }else if(page==='notebook-theme'){
+     if(!hadNotebook){
+       el('notebookHome').style.display='block';
+       const n=document.createElement('p');n.className='editor-hint feature-page-heading';n.textContent='请先打开一本具体题库，再进入笔记本主题设置。';el('notebookHome').prepend(n);
+     }else{
+       document.body.classList.add('inside-notebook');
+       el('notebookThemeScope').style.display='block';el('appearancePanel').style.display='block';el('appearancePanel').classList.add('show');
+       if(typeof renderSavedPalettes==='function')renderSavedPalettes();
+     }
+   }else if(page==='writing'){
+     el('writingNotebookHome').style.display='block';if(typeof renderWritingBooks==='function')renderWritingBooks();
+   }else if(page==='notebooks'){
+     el('notebookHome').style.display='block';if(typeof renderNotebookHome==='function')renderNotebookHome();
+   }else if(page==='notebook-content'){
+     document.body.classList.add('inside-notebook');
+     ['notebookHeroTheme','notebookThemeContent','notebookThemeScope','notebookSectionsTheme'].forEach(id=>el(id).style.display='block');
+     el('notebookToolbar').style.display='flex';
+     el('homeWorkspace').style.display='block';
+     document.querySelector('.editor-tools').style.display='flex';
+     /* Restore the selected notebook's question sections: hideAll() must not leave them hidden. */
+     document.querySelectorAll('#notebookSectionsTheme section.section').forEach(sec=>{
+       sec.style.display=(sec.dataset.notebookId===currentNotebookId)?'':'none';
+     });
+     document.querySelectorAll('#notebookSectionsTheme .workspace-view').forEach(v=>v.style.display='');
+   }else if(['mistakes','favorites','daily'].includes(page)){
+     document.body.classList.add('inside-notebook');
+     ['notebookHeroTheme','notebookThemeContent','notebookThemeScope','notebookSectionsTheme'].forEach(id=>el(id).style.display='block');
+     el('notebookToolbar').style.display='flex';document.querySelector('.editor-tools').style.display='flex';
+     if(window.__originalShowWorkspace)window.__originalShowWorkspace(page);
+   }else if(['new-question','categories','import','export'].includes(page)){
+     document.body.classList.add('inside-notebook');el('notebookThemeScope').style.display='block';el('notebookToolbar').style.display='flex';
+     const target={'new-question':'editorPanel','categories':'categoryPanel','import':'importPanel','export':'exportPanel'}[page];
+     el(target).style.display='block';el(target).classList.add('show');
+   }
+   window.scrollTo({top:0,behavior:'auto'});
+ };
+ const oldEnter=window.enterNotebook;
+ if(typeof oldEnter==='function'){
+   window.enterNotebook=function(id,initial){
+     oldEnter(id,initial);
+     window.showFeaturePage('notebook-content');
+     // 路由 hideAll 会统一隐藏题目 section；路由结束后按当前题库恢复正文。
+     document.body.classList.add('inside-notebook');
+     ['notebookHeroTheme','notebookThemeContent','notebookThemeScope','notebookSectionsTheme','notebookSectionHost'].forEach(key=>{
+       const node=document.getElementById(key);
+       if(node)node.style.setProperty('display','block','important');
+     });
+     const home=document.getElementById('homeWorkspace');
+     if(home){home.style.setProperty('display','block','important');home.classList.add('active');}
+     document.querySelectorAll('#notebookSectionsTheme section.section').forEach(sec=>{
+       sec.style.setProperty('display',sec.dataset.notebookId===id?'block':'none','important');
+     });
+     const toolbar=document.getElementById('notebookToolbar');
+     if(toolbar)toolbar.style.setProperty('display','flex','important');
+     const tools=document.querySelector('.editor-tools');
+     if(tools)tools.style.setProperty('display','flex','important');
+   };
+ }
+ })();
+</script>
+</body>
+</html>
